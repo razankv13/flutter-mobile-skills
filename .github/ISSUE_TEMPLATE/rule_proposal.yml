@@ -1,0 +1,34 @@
+name: Rule proposal
+description: Suggest a new rule, playbook, or screen pattern.
+labels: [rule-proposal]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - premium-flutter-ui (visuals)
+        - mobile-ux (flows and behavior)
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Rule text
+      description: One to three lines, written the way it would appear in the skill.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Platform guideline, API doc, or shipping apps that use the pattern (links).
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: How to verify it
+      description: The check an agent or reviewer runs to confirm the rule was followed.
+    validations:
+      required: true

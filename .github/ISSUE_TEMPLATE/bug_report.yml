@@ -1,0 +1,49 @@
+name: Bug report
+description: A skill gave wrong, outdated, or harmful advice.
+labels: [bug]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - premium-flutter-ui
+        - mobile-ux
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options:
+        - Claude Code
+        - Codex
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: From `/plugin` in Claude Code, or the skill's `metadata.version`.
+      placeholder: "1.2.0"
+  - type: textarea
+    id: prompt
+    attributes:
+      label: Prompt you gave the agent
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What the agent did
+      description: Paste the advice or code it produced.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should have done
+      description: Link a doc or guideline if you have one.
+    validations:
+      required: true
