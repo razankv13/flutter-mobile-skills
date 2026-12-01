@@ -1,9 +1,11 @@
 ---
 name: premium-flutter-ui
 description: "Use for Flutter iOS/Android UI: screens, components, ThemeData/ThemeExtension tokens, motion, accessibility, dark mode, M3 migration, UI review, anti-generic critique. Not web UI or UX flows."
+license: MIT
 metadata:
   author: Raza Abbas
-  tags: [flutter, ui, ios, android, theming]
+  version: "1.2.0"
+  tags: "flutter, ui, ios, android, theming"
 ---
 
 # Premium Flutter UI

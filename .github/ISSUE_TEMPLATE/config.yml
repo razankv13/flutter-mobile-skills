@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/razankv13/flutter-mobile-skills/blob/main/CONTRIBUTING.md
+    about: What makes a good rule, and how versions work.
