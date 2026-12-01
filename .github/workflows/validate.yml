@@ -1,0 +1,47 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  manifests:
+    name: Manifests and frontmatter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check manifests, versions, and SKILL.md frontmatter
+        run: python scripts/check_skills.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Claude Code plugin validation
+        run: npx -y @anthropic-ai/claude-code plugin validate .
+      - name: skills CLI finds every skill
+        run: |
+          npx -y skills add . --list | tee skills-list.txt
+          grep -q mobile-ux skills-list.txt
+          grep -q premium-flutter-ui skills-list.txt
+
+  skill-spec:
+    name: Agent Skills spec (${{ matrix.skill }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        skill:
+          - plugins/mobile-ux/skills/mobile-ux
+          - plugins/premium-flutter-ui/skills/premium-flutter-ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Flash-Brew-Digital/validate-skill@v1
+        with:
+          path: ${{ matrix.skill }}
+          validate-references: "true"
