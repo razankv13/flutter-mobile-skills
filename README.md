@@ -1,51 +1,90 @@
-# skills
+# Flutter Mobile Skills
 
-Agent skills for Claude Code (and other agents that read `SKILL.md`).
+Agent skills that help Claude Code, Codex, and other coding agents build mobile apps that look finished and behave the way iOS and Android users expect.
 
-| Skill | What it does |
-|-|-|
-| [mobile-ux](plugins/mobile-ux/skills/mobile-ux/) | Behavioral UX for iOS/Android apps: flow design, friction audits, and single-question consults (onboarding, paywalls, permissions, deletion, errors, notifications). Behavior only; visuals go to a UI skill. |
-| [premium-flutter-ui](plugins/premium-flutter-ui/skills/premium-flutter-ui/) | Premium Flutter UI for iOS/Android: generate, refine, review, and audit screens, components, tokenized themes, motion, accessibility, dark mode, and M3 migration. Visuals only; flows go to mobile-ux. |
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Validate](https://github.com/razankv13/flutter-mobile-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/razankv13/flutter-mobile-skills/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/razankv13/flutter-mobile-skills)](https://github.com/razankv13/flutter-mobile-skills/releases)
+[![skills.sh](https://skills.sh/b/razankv13/flutter-mobile-skills)](https://skills.sh/razankv13/flutter-mobile-skills)
+
+## Skills
+
+| Skill | What it covers | Try asking |
+|-|-|-|
+| [premium-flutter-ui](plugins/premium-flutter-ui/skills/premium-flutter-ui/SKILL.md) | Flutter screens and components for iOS and Android: `ThemeData` and `ThemeExtension` tokens, Material 3, motion, accessibility, text scale and RTL, dark mode, edge-to-edge, and critique of generic "AI-looking" UI. | "Review this Flutter screen for accessibility and polish." |
+| [mobile-ux](plugins/mobile-ux/skills/mobile-ux/SKILL.md) | How the app behaves: onboarding, sign-in and recovery, navigation and back, forms, permissions, notifications, paywalls, errors and offline, account deletion, AI features, and friction audits. | "Where should the paywall go in my app?" |
+
+The two skills split the work. `premium-flutter-ui` decides how a screen looks and is built. `mobile-ux` decides what the flow does. Each one hands off to the other when a question crosses the line.
 
 ## Install
 
-**Claude Code**
-
-```
-/plugin marketplace add razankv13/razankv13-skills
-/plugin install mobile-ux@razankv13-skills
-/plugin install premium-flutter-ui@razankv13-skills
-```
-
-**Codex CLI**
+With the [skills CLI](https://skills.sh) (works with Claude Code, Codex, Cursor, and other agents):
 
 ```bash
-codex plugin marketplace add razankv13/razankv13-skills
-codex plugin add mobile-ux@razankv13-skills
-codex plugin add premium-flutter-ui@razankv13-skills
+npx skills add razankv13/flutter-mobile-skills
 ```
 
-**Any other agent that reads `SKILL.md`** (manual copy):
+As a Claude Code plugin:
+
+```
+/plugin marketplace add razankv13/flutter-mobile-skills
+/plugin install premium-flutter-ui@flutter-mobile-skills
+/plugin install mobile-ux@flutter-mobile-skills
+```
+
+As a Codex plugin:
 
 ```bash
-git clone --depth 1 https://github.com/razankv13/razankv13-skills.git
-cp -r razankv13-skills/plugins/*/skills/* ~/.claude/skills/   # Claude Code
-cp -r razankv13-skills/plugins/*/skills/* ~/.agents/skills/   # Codex and others
+codex plugin marketplace add razankv13/flutter-mobile-skills
+codex plugin add premium-flutter-ui@flutter-mobile-skills
+codex plugin add mobile-ux@flutter-mobile-skills
 ```
 
-Restart the agent after installing. Each skill triggers on its own for matching questions, or ask for it by name.
+By hand, for any agent that reads `SKILL.md`:
 
-## Evals (mobile-ux)
+```bash
+git clone --depth 1 https://github.com/razankv13/flutter-mobile-skills.git
+cp -r flutter-mobile-skills/plugins/*/skills/* ~/.claude/skills/   # Claude Code
+cp -r flutter-mobile-skills/plugins/*/skills/* ~/.agents/skills/   # Codex and others
+```
 
-`plugins/mobile-ux/skills/mobile-ux/evals/evals.json` holds 5 test prompts and 30 pass/fail checks (consult, flow design, audit, mixed UX/UI request, audit with no artifact).
+Restart the agent after installing. The skills load on their own when a request matches, or you can ask for one by name.
+
+## Usage
+
+Ask in plain language. Some prompts that trigger each skill:
+
+```text
+Design a polished Flutter settings screen.
+Migrate this theme to Material 3 tokens.
+Audit this onboarding flow for friction.
+Design the account deletion flow.
+```
+
+A UI request returns Flutter code built on your theme tokens, plus a short review against the skill's craft rubric. A UX request returns a flow or an audit where every finding names the fix and a "Verify by" step you can run.
+
+## How the skills are built
+
+- Rules are concrete. They name the widget, API, or screen they apply to, such as `MediaQuery.paddingOf(context).bottom` for list insets or `PopScope` for unsaved changes.
+- Rules cite evidence: App Store and Play guidelines, Flutter docs, and shipping apps catalogued on Mobbin.
+- `SKILL.md` stays short, and detail lives in `references/`, so the agent only loads what the request needs.
+- CI checks every change against the [Agent Skills spec](https://agentskills.io/specification) and validates the plugin manifests.
+
+## Evals
+
+`mobile-ux` ships 5 test prompts and 30 pass/fail checks in [`evals/evals.json`](plugins/mobile-ux/skills/mobile-ux/evals/evals.json). They cover a consult, a flow design, an audit, a mixed UX and UI request, and an audit with no artifact.
 
 | Config | Pass rate |
 |-|-|
 | With skill | 100% (30/30) |
 | Without skill | 47% |
 
-One run per prompt on Claude Sonnet 5, graded by a separate model. Treat it as a regression check, not proof of zero variance.
+One run per prompt on Claude Sonnet 5, graded by a separate model. Treat it as a regression check, not a benchmark.
+
+## Contributing
+
+Bug reports and rule proposals are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for what makes a good rule and how versions work.
 
 ## License
 
-MIT
+[MIT](LICENSE) © 2026 Raza Abbas
