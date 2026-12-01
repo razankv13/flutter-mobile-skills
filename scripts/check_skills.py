@@ -34,6 +34,12 @@ def field(block, key, indent=""):
 
 plugin_dirs = sorted(p for p in (ROOT / "plugins").iterdir() if p.is_dir())
 
+# Claude Directory accepts only these file types from unverified publishers.
+ALLOWED_SUFFIXES = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+for path in sorted((ROOT / "plugins").rglob("*")):
+    if path.is_file() and path.suffix.lower() not in ALLOWED_SUFFIXES:
+        fail(path.relative_to(ROOT).as_posix(), "file type not accepted by the Claude Directory (use Markdown, JSON, YAML, or an image)")
+
 for plugin in plugin_dirs:
     rel = plugin.relative_to(ROOT).as_posix()
     versions = set()

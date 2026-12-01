@@ -158,7 +158,7 @@ Report exact skipped checks and why.
 
 ### Run the bundled example
 
-In a disposable Flutter project, place `example.dart` and `example_test.dart` together under `test/` (copy from this skill's `references/`). The example needs only `flutter` and `flutter_test`. Run `flutter analyze` and `flutter test test/example_test.dart`. Production adoption replaces the marked import and passes localized `label` and `busyLabel`.
+In a disposable Flutter project, copy the `example.dart` and `example_test.dart` blocks from this skill's `references/example.md` into `test/` under those file names. The example needs only `flutter` and `flutter_test`. Run `flutter analyze` and `flutter test test/example_test.dart`. Production adoption replaces the marked import and passes localized `label` and `busyLabel`.
 
 Goldens are opt-in: first run `flutter test --dart-define=RUN_GOLDENS=true --update-goldens test/example_test.dart`, inspect the six images, then run without `--update-goldens`. Newly generated goldens alone prove no visual quality. Default widget-test fonts are Ahem blocks; use the project's bundled-font loader for typography inspection. Keep Flutter and the host OS fixed when comparing them.
 
