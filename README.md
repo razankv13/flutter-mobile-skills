@@ -72,7 +72,7 @@ A UI request returns Flutter code built on your theme tokens, plus a short revie
 
 ## Evals
 
-`mobile-ux` ships 5 test prompts and 30 pass/fail checks in [`evals/evals.json`](plugins/mobile-ux/skills/mobile-ux/evals/evals.json). They cover a consult, a flow design, an audit, a mixed UX and UI request, and an audit with no artifact.
+`mobile-ux` ships 10 test prompts and 61 pass/fail checks in [`evals/evals.json`](plugins/mobile-ux/skills/mobile-ux/evals/evals.json). The last full run covered the first 5 prompts and their 30 checks: a consult, a flow design, an audit, a mixed UX and UI request, and an audit with no artifact.
 
 | Config | Pass rate |
 |-|-|

@@ -44,7 +44,9 @@ for plugin in plugin_dirs:
         if data.get("name") != plugin.name:
             fail(f"{rel}/{manifest}", "name does not match folder")
         versions.add(data.get("version"))
-    if len(versions) > 1:
+    if None in versions:
+        fail(rel, "plugin.json missing version")
+    elif len(versions) > 1:
         fail(rel, "version mismatch")
     version = next(iter(versions)) if len(versions) == 1 else None
 
@@ -74,7 +76,13 @@ for marketplace in MARKETPLACES:
     data = load_json(ROOT / marketplace)
     if data is None:
         continue
-    listed = {p.get("name") for p in data.get("plugins", [])}
+    entries = data.get("plugins", [])
+    listed = {p.get("name") for p in entries}
+    for entry in entries:
+        source = entry.get("source")
+        path = source.get("path") if isinstance(source, dict) else source
+        if not path or not (ROOT / path / "skills").is_dir():
+            fail(marketplace, f"plugin {entry.get('name')} source {path} has no skills/ folder")
     for plugin in plugin_dirs:
         if plugin.name not in listed:
             fail(marketplace, f"missing plugin {plugin.name}")
