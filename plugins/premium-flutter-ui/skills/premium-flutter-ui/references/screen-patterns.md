@@ -191,6 +191,8 @@ Skeleton:
 - Grouping: sticky section headers (`SliverPersistentHeader` pinned, or a `sticky_headers`-style package only if already installed) by date or state. Use the project section-heading style; add a container only when it clarifies a real group boundary.
 - Swipe actions (`Dismissible`) always have a visible equivalent (visible overflow menu) and undo via `SnackBar`, placed per `flutter-delivery-contract.md` Layout And Navigation.
 - Filters as a horizontal `ChoiceChip` row pinned above the list; active count shown on the filter button.
+- Prefer `InkWell`/`ListTile` for tappable rows. A row built on `GestureDetector` sets `behavior: HitTestBehavior.opaque` so gaps between its children still register taps.
+- Missing values render a placeholder ("—", "Not set"), never `null`, `NaN`, or an empty trailing slot that shifts the column.
 
 States: skeleton rows matching row height (not spinner), empty per filter ("No unpaid invoices" + clear filter), error inline with retry above the last good list, pagination loading row at the end, scaled text (secondary line wraps to two lines, row grows, trailing value never clips: give it flexible space or move it below the label; preserve the requested text scale).
 
@@ -200,7 +202,7 @@ Rule (from `mobile-ux` Forms): every field justified, pre-filled, inline validat
 
 Skeleton:
 
-- `Form` + `GlobalKey<FormState>` with `AutovalidateMode.onUserInteraction`; a `Scaffold` whose body is a `ListView` (not `Column`) so the keyboard never causes overflow, `resizeToAvoidBottomInset: true`.
+- `Form` + `GlobalKey<FormState>` with `AutovalidateMode.onUserInteraction`; a `Scaffold` whose body is a `ListView` (not `Column`) so the keyboard never causes overflow, `resizeToAvoidBottomInset: true`, `keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag`.
 - Field order matches the mental order of the task; related short fields share a `Row` (city + postcode), everything else full width. Field spacing 16, section spacing 24-32 with a `titleMedium` section header.
 - Each `TextFormField`: label as `labelText` (floats), helper text for format hints, `keyboardType` and `textInputAction` set (`next` for all but last, `done`/`send` on last), `autofillHints` set, `textCapitalization` for names. Error text is plain language and says what to do.
 - Submit lives in `bottomNavigationBar` inside `SafeArea` with keyboard-inset padding, so it stays visible while typing. Label states the outcome ("Save address", "Create account"), disabled only while submitting, never for "form not yet valid" (users cannot see why). One exception: a multi-select Choice Question Screen disables Continue until the first pick, because an empty selection is visible.

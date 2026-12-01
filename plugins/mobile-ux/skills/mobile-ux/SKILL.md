@@ -42,7 +42,7 @@ Audits need a flow artifact (screens, flow map, recording, or written flow descr
 
 Playbooks (per-flow rules, each ending in "Verify by"):
 
-- `references/playbooks.md` — onboarding, lifecycle-adaptive home, empty states, search, errors, undo & confirmation, forms and choice screens, decision & commit screens, post-action status & tracking, permissions, interruption/resume, navigation & IA, platform back & deep-link entry, notifications & re-engagement, paywall placement, settings & account, data export/deletion, sharing & invites, multi-device & sync.
+- `references/playbooks.md` — onboarding, lifecycle-adaptive home, empty states, search, errors, undo & confirmation, forms and choice screens, decision & commit screens, post-action status & tracking, permissions, interruption/resume, navigation & IA, platform back & deep-link entry, notifications & re-engagement, paywall placement, settings & account, data export/deletion, sharing & invites, multi-device & sync, AI features.
 - `references/playbooks-lifecycle.md` — sign-up/sign-in & recovery, session expiry, lists/feeds & refresh, app updates & migration, rating & review prompts, platform consent prompts (Android 13 notifications, iOS provisional, ATT), screen size/rotation, localization, assistive-technology behavior, validating a change.
 
 ## Core Principles
