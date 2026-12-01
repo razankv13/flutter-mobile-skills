@@ -1,9 +1,11 @@
 ---
 name: mobile-ux
 description: "Use for iOS/Android UX flows: onboarding, sign-in, navigation, empty states, forms, permissions, notifications, paywalls, errors/offline, retention, account deletion, UX audits. Not visual UI."
+license: MIT
 metadata:
   author: Raza Abbas
-  tags: [mobile, ux, ios, android, flows]
+  version: "1.2.0"
+  tags: "mobile, ux, ios, android, flows"
 ---
 
 # Mobile UX

@@ -1,6 +1,6 @@
 {
-  "name": "razankv13-skills",
-  "interface": { "displayName": "Raza Abbas Skills" },
+  "name": "flutter-mobile-skills",
+  "interface": { "displayName": "Flutter Mobile Skills" },
   "plugins": [
     {
       "name": "mobile-ux",

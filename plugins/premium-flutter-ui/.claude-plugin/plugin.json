@@ -3,8 +3,8 @@
   "version": "1.2.0",
   "description": "Premium Flutter UI for iOS/Android: generate, refine, review, and audit screens, components, tokenized themes, motion, accessibility, dark mode, and M3 migration.",
   "author": { "name": "Raza Abbas" },
-  "homepage": "https://github.com/razankv13/razankv13-skills",
-  "repository": "https://github.com/razankv13/razankv13-skills",
+  "homepage": "https://github.com/razankv13/flutter-mobile-skills",
+  "repository": "https://github.com/razankv13/flutter-mobile-skills",
   "license": "MIT",
   "keywords": ["flutter", "ui", "ios", "android", "material3", "theming", "accessibility", "motion"]
 }
