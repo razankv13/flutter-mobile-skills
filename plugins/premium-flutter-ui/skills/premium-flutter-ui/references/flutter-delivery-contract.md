@@ -78,6 +78,8 @@ Flutter specifics:
 - An undo snackbar floats above the bottom navigation bar and never covers it (Mobbin: Fiverr, Starbucks, Quo, Notion Mail; links in `mobbin-evidence.md`): use `SnackBarBehavior.floating`, message text per `mobile-ux` Undo & Confirmation, `Undo` as its `SnackBarAction`. Nested Scaffolds show snackbars only on the outermost one registered with the `ScaffoldMessenger`, so a shell `Scaffold` holding `bottomNavigationBar` already lifts them above the bar. A custom or floating bar drawn in a `Stack` needs a `SnackBar.margin` whose bottom clears the bar's height plus one spacing step.
 - Use platform-adaptive controls and `.adaptive()` constructors (`Switch.adaptive`, `AlertDialog.adaptive`, `showAdaptiveDialog`) for pickers, switches, dialogs, and input conventions when it matters.
 - For routing with deep links, prefer `go_router`; named routes are no longer the recommended default.
+- At 600dp and wider, cap forms, reading text, and single-column lists at about 600-720dp with `ConstrainedBox` (centered), or move to multiple columns. Never stretch a phone column across a tablet.
+- When a breakpoint swaps one subtree for another (list ↔ list-detail), give each scrollable a `PageStorageKey` so scroll position survives the resize.
 
 ## Components
 
@@ -90,6 +92,8 @@ Create wrappers only for repeated, business-critical controls. Good wrappers:
 - Preserve native accessibility roles and focus behavior.
 
 Do not wrap every framework widget "for later".
+
+Never hand-draw brand payment buttons (Apple Pay, Google Pay). Use the SDK's native button (`pay` package: `ApplePayButton`, `GooglePayButton`). Custom Apple Pay artwork breaks Apple's button guidelines and is a common App Review rejection.
 
 ## Motion And Haptics
 
