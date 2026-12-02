@@ -141,7 +141,7 @@ Motion exists to communicate:
 
 Easing direction matters: entering elements use ease-out (arrive fast, settle); exiting elements use ease-in (start slow, leave fast); elements that change while staying on screen use ease-in-out. Customize the curve to the element's weight rather than the default ease. Establish 2-3 reusable curves and reuse them. Spring physics (stiffness + damping) suits gesture-driven, re-targetable motion; lower damping for hero overshoot, higher for utilitarian calm.
 
-Use restrained easing in utilitarian flows. Reduced-motion behavior and its Flutter accessor are defined in `platform-edges.md` Accessibility Settings Beyond Text Scale. Pair haptics with key actions when the platform and task call for tactile feedback.
+Delight budget: at most two value moments per feature (first success, milestone, recovery after a failure) get celebratory motion, haptics, or warmer copy; everywhere else motion stays functional. Use restrained easing in utilitarian flows. Reduced-motion behavior and its Flutter accessor are defined in `platform-edges.md` Accessibility Settings Beyond Text Scale. Pair haptics with key actions when the platform and task call for tactile feedback.
 
 ## State Quality
 

@@ -69,6 +69,7 @@ The line: influence aligned with the user's own goals is design; influence again
 | Mechanic | Ethical use | Never |
 |-|-|-|
 | Streaks / progress | Reinforce a habit the user chose; allow repair for missed days | Punish lapses to manufacture anxiety |
+| Progression | One visible metric the user cares about; streak milestones unlock earned value; the next level is always visible | Dozens of scattered badges; wiping earned status to force a return |
 | Variable rewards | Vary genuine content the user came for | Slot-machine loops empty of value |
 | Loss framing | State real, verifiable losses (deletion date, expiring benefit) | Fake countdowns, invented scarcity |
 | Investment | Let users build things they own and can export | Hold user data hostage to block leaving |
