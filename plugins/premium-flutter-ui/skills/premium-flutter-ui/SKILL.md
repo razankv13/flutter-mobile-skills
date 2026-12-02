@@ -4,7 +4,7 @@ description: "Use for Flutter iOS/Android UI: screens, components, ThemeData/The
 license: MIT
 metadata:
   author: Raza Abbas
-  version: "1.2.1"
+  version: "1.3.0"
   tags: "flutter, ui, ios, android, theming"
 ---
 

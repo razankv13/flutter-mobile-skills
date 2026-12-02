@@ -4,7 +4,7 @@ description: "Use for iOS/Android UX flows: onboarding, sign-in, navigation, emp
 license: MIT
 metadata:
   author: Raza Abbas
-  version: "1.2.0"
+  version: "1.3.0"
   tags: "mobile, ux, ios, android, flows"
 ---
 
