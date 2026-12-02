@@ -27,6 +27,7 @@ More playbooks — sign-in/recovery, session expiry, lists/feeds, app updates, r
 - Data Export, Deletion & Leaving
 - Sharing & Invites
 - Multi-Device & Sync
+- AI Features
 
 ## Onboarding / First Run
 
@@ -230,3 +231,11 @@ A user leaving must be able to take their data and be sure the deletion happened
 - Offline edits queue with a visible pending marker and sync on reconnect; sync errors surface once, with retry, never as a modal on every launch.
 - New-device sign-in restores the user to their state, not to onboarding.
 - Verify by: editing the same item on two devices offline, reconnecting both, and confirming neither edit is lost; signing in on a fresh device and checking onboarding is skipped.
+
+## AI Features
+
+- AI output is a draft: labeled as generated, editable, and revertible to what the user had before.
+- Confirm before AI output triggers any send, charge, booking, or other irreversible action; the confirmation shows exactly what will happen.
+- The manual path still works when AI is off, slow, or wrong. Never make the AI result the only way to finish the task.
+- Show progress for slow generation and let the user cancel; keep their input when it fails.
+- Verify by: editing and reverting a generated result; tracing every AI-triggered irreversible action to a confirmation; finishing the task with AI disabled or erroring.

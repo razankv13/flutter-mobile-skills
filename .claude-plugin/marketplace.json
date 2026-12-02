@@ -1,7 +1,7 @@
 {
-  "name": "razankv13-skills",
+  "name": "flutter-mobile-skills",
   "owner": { "name": "Raza Abbas", "email": "razankv13@gmail.com" },
-  "description": "Agent skills by Raza Abbas",
+  "description": "Agent skills for Flutter and native mobile apps: premium Flutter UI and mobile UX flows.",
   "plugins": [
     {
       "name": "mobile-ux",

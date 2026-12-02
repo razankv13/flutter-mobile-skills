@@ -52,8 +52,9 @@ Signals to investigate, not automatic violations. Flag one only when it weakens 
 - ALL-CAPS oversized primary button.
 - Heavy dark divider lines between every section.
 - Navigation icons sitting bare on a hero image, readable only because this one image happens to be dark.
+- Trend palettes with no brand reason: cream + serif + terracotta; near-black + one acid accent; hairline "newspaper" grids; 01/02/03 markers on content that is not a sequence.
 
-Guiding test: would someone believe this was generated from a vague "clean modern app" prompt? Yes → revise. Fix direction: the Identity Contract in SKILL.md — choose the three identity carriers deliberately; add a signature detail only when it serves the product. Familiar platform controls and restrained utility screens are valid outcomes.
+Guiding test: would someone believe this was generated from a vague "clean modern app" prompt? Yes → revise. Second test: would this plan fit a different product unchanged? Then it is a default; name one element that can go. Fix direction: the Identity Contract in SKILL.md — choose the three identity carriers deliberately; add a signature detail only when it serves the product. Familiar platform controls and restrained utility screens are valid outcomes.
 
 ## Hierarchy
 

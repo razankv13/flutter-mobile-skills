@@ -29,6 +29,7 @@ for apps targeting SDK 35. Content lies under the status and navigation bars unl
   `AnnotatedRegion<SystemUiOverlayStyle>`. A hero photo under the status bar gets a scrim behind
   the bar (see `screen-patterns.md` Controls Over Imagery), not icon colors picked for one photo.
 - Edge-to-edge supplies transparent Android gesture navigation; `systemNavigationBarColor` does not control it under enforced edge-to-edge. That property applies only to older non-edge-to-edge configurations. Keep bottom actions above `MediaQuery.paddingOf(context).bottom`.
+- Scrolling lists run under the navigation bar: pad the list's end by `MediaQuery.paddingOf(context).bottom` instead of wrapping it in `SafeArea`, so content scrolls behind the bar and the last row still clears it.
 - Don't opt out of edge-to-edge to hide an inset bug. Fix the inset instead.
 
 ## Width Classes, Orientation, Foldables
@@ -41,6 +42,7 @@ for apps targeting SDK 35. Content lies under the status and navigation bars unl
 - Foldables: read `MediaQuery.displayFeaturesOf(context)`. Keep tap targets and text off a hinge
   (`DisplayFeatureType.hinge`). Two-pane layouts split along the feature, not the midpoint.
 - Only lock orientation when the product requires it (camera, a game). Say so in the final note.
+- Android 16 (API 36): apps targeting it have orientation, resizability, and aspect-ratio locks ignored on displays 600dp and wider (games excepted). A portrait-locked app still has to lay out in landscape on tablets and foldables.
 
 ## RTL And Directional Layout
 
@@ -66,6 +68,7 @@ gets for free: focusable, activated by Enter/Space, and showing a visible focus 
   when the layout order diverges from the reading order.
 - When a flow opens a sheet or dialog, send focus into it, and return focus to the trigger on
   close. Modal routes do this by default, so don't break it with manual `requestFocus`.
+- A sticky bar or overlay (bottom action bar, floating nav) pads the scrollable beneath it by its own height, so the focused field is never hidden behind it (WCAG 2.2 Focus Not Obscured).
 
 ## Accessibility Settings Beyond Text Scale
 
@@ -121,7 +124,6 @@ For an existing M2 repo moving to M3, or an M3 repo still carrying M2 remnants:
 1. Replace deprecated roles: `background` → `surface`, `onBackground` → `onSurface`,
    `surfaceVariant` → `surfaceContainerHighest`.
 2. Adopt M3 counterparts where behavior matches: `BottomNavigationBar` → `NavigationBar`, `ToggleButtons` → `SegmentedButton`. `ElevatedButton` already supports M3; retain it when elevation fits the hierarchy, and choose `FilledButton` when a filled, unelevated action fits the product.
-   `FilledButton`, `ToggleButtons` → `SegmentedButton`.
 3. Elevation: M3 separates layers with the `surfaceContainer*` tones, not the M2 white overlay.
    Remove `applyElevationOverlayColor` and custom overlay math.
 4. Typography: M3 names (`displayLarge`… `labelSmall`). Map every custom `TextStyle` to one role.

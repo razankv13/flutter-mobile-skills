@@ -1,9 +1,11 @@
 ---
 name: premium-flutter-ui
 description: "Use for Flutter iOS/Android UI: screens, components, ThemeData/ThemeExtension tokens, motion, accessibility, dark mode, M3 migration, UI review, anti-generic critique. Not web UI or UX flows."
+license: MIT
 metadata:
   author: Raza Abbas
-  tags: [flutter, ui, ios, android, theming]
+  version: "1.2.1"
+  tags: "flutter, ui, ios, android, theming"
 ---
 
 # Premium Flutter UI
@@ -53,8 +55,8 @@ Read the branch the task needs:
 - `references/screen-patterns.md` — Flutter structure for detail-and-commit screens, status timelines, paywall plan pickers, verification code fields, empty/error/offline status views, choice question screens, search surfaces, stage-adaptive home, category tiles, controls over imagery, numeric input choice, dense lists, form screens, bottom sheets, and the navigation shell. Read when the task is one of these screens.
 - `references/async-state.md` — submission, search, pagination, retries, partial/offline results, cancellation and navigation during work.
 - `references/platform-edges.md` — system bars and edge-to-edge, orientation and foldables, RTL, keyboard focus for custom controls, bold text / high contrast / screen-reader settings, dynamic color, remote image failure, permission-denied state, M2→M3 migration. Read when the change touches any of these.
-- `references/example_test.dart` — reference widget tests for `example.dart`: real semantics-tree labels/actions, stable busy geometry, localization, text scaling/RTL, keyboard activation, reduced motion, token interpolation, and optional light/dark goldens. Choose the checks that exercise the changed behavior; a static component needs no motion test, and goldens are optional when focused layout/state assertions and rendered inspection cover the risk.
-- `references/example.dart` — adaptable reference: `ThemeExtension` token layer with `lerp`, context accessor, light/dark wiring, one branded `FilledButton` with framework activation, localized announcements, stable busy layout, and focus styling. Both files are validated together on Flutter 3.47.5; runnable setup is in `references/flutter-delivery-contract.md` Validation. Read before building a token layer or branded component from scratch; adapt names and values to the product.
+- `references/example.md` (`example_test.dart` section) — reference widget tests for `example.dart`: real semantics-tree labels/actions, stable busy geometry, localization, text scaling/RTL, keyboard activation, reduced motion, token interpolation, and optional light/dark goldens. Choose the checks that exercise the changed behavior; a static component needs no motion test, and goldens are optional when focused layout/state assertions and rendered inspection cover the risk.
+- `references/example.md` (`example.dart` section) — adaptable reference: `ThemeExtension` token layer with `lerp`, context accessor, light/dark wiring, one branded `FilledButton` with framework activation, localized announcements, stable busy layout, and focus styling. Both files are validated together on Flutter 3.47.5; runnable setup is in `references/flutter-delivery-contract.md` Validation. Read before building a token layer or branded component from scratch; adapt names and values to the product.
 
 - `references/skill-evaluation.md` — only when maintaining this skill: repeatable form, search, and narrow-refinement scenarios with acceptance criteria.
 
@@ -125,7 +127,7 @@ Done means the output:
 - Names the tokens/primitives reused, or the justification for each new one.
 - Handles the applicable states and mobile constraints for the changed surface from Build Order step 6 and Review Order.
 - Explains any signature detail added; none is required.
-- Ran focused validation (analyzer/test/golden/screenshot/a11y/performance as relevant). Use applicable checks from `references/example_test.dart`; motion tests must assert the reduced-motion behavior, not merely that a widget renders.
+- Ran focused validation (analyzer/test/golden/screenshot/a11y/performance as relevant). Use applicable checks from `references/example.md` (`example_test.dart` section); motion tests must assert the reduced-motion behavior, not merely that a widget renders.
 - For rendered UI changes, inspect the affected output using an available simulator/emulator or screenshot harness. Use `references/review-calibration.md` scoring and the full craft rubric for new screens, redesigns, or requested audits; for a small refinement, check the affected layout and states. No visual check possible → say so explicitly.
 - Names residual risks, skipped checks, and any package or licensing concerns.
 
