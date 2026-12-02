@@ -21,6 +21,7 @@ Run against the requested flow. Record Pass / Fail / Not applicable / Not verifi
 - [ ] Every wait over ~1s shows status; waits near 10s show progress or allow leaving (Nielsen response-time limits)?
 - [ ] Destructive actions use undo (reversible) or true confirmation (irreversible) — not confirm-everything?
 - [ ] Each in-scope screen has a back path, applicable loading/error/empty states, and a post-success destination?
+- [ ] Same situation, same pattern: every entry point that reaches a limit, error, empty, upgrade, or permission-denied state shows the same component and copy?
 - [ ] System back (Android) and swipe-back (iOS) behave identically to the drawn back affordance on every screen?
 - [ ] Deep-link and notification entries land on exact content with a synthesized back path?
 - [ ] Form fields all justified, pre-filled where possible, validated inline, input preserved on failure?

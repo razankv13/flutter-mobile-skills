@@ -68,7 +68,7 @@ Tapping search is a moment of intent, often without a precise query. A blank scr
 
 ## Errors and Recovery
 
-- Every error message answers: what happened, why (if knowable), what the user can do now. Blame the system, not the user.
+- Every error message answers: what happened, why (if knowable), whether the user's data or money is safe, what the user can do now. Blame the system, not the user. "Something went wrong" with no action fails all four.
 - Preserve user input across every failure.
 - Offer retry in place: the error replaces only the region whose data failed, while the tab bar, filters, and already-loaded content stay usable (Mobbin: Fresha, Noom, HYPE, Sesame). A full-screen error the user must back out of is a dead end.
 - Offline: distinguish "no connection" from "server error"; queue reversible actions locally and sync when possible; show what is stale vs. current.
@@ -187,6 +187,7 @@ A notification is an interruption spent from a limited trust budget. Every send 
 - Place the paywall after a value moment (the first completed "aha" action from Onboarding; finishing setup is not one), at a natural task boundary — never mid-task, and never as the first screen a new user meets (unless the product is paid-only and says so honestly).
 - Anchor with the user's own investment: show the things they built, saved, or tracked (contrast + IKEA effect with real data, not marketing claims).
 - State free-tier limits up front at the start of use; hitting an undisclosed limit mid-task reads as a bait-and-switch.
+- Limit-hit copy carries the count and the reset date ("3 of 3 exports used · resets 1 Jan"), never a bare "You've reached your limit". Every entry point that can hit the limit shows the same sheet with the same copy and an upgrade action; a text-only sheet is a dead end.
 - The decline path is visible from the first frame (no delayed close button), one tap, and neutrally worded.
 - One ask per success moment: a paywall, rating prompt, or permission request each gets its own boundary, never stacked on the same completion. After decline, the app keeps every promise the free tier made.
 - Trial paywalls show a three-step timeline above the purchase action: today (what unlocks) → reminder (a named day before the trial ends) → charge (date and amount) (Mobbin: pillowtalk, Copilot, Stardust). The action names the trial length ("Start 7-day free trial") (Mobbin: Bevel, Stardust, Copilot). The app sends the reminder on the day it named; cancel path per the Hard rules in `SKILL.md`.
