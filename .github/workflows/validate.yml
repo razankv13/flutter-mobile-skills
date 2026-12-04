@@ -39,6 +39,7 @@ jobs:
         skill:
           - plugins/mobile-ux/skills/mobile-ux
           - plugins/premium-flutter-ui/skills/premium-flutter-ui
+          - plugins/flutter-premium-pass/skills/flutter-premium-pass
     steps:
       - uses: actions/checkout@v4
       - uses: Flash-Brew-Digital/validate-skill@v1
