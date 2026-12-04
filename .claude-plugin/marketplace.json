@@ -12,6 +12,11 @@
       "name": "premium-flutter-ui",
       "source": "./plugins/premium-flutter-ui",
       "description": "Premium Flutter UI for iOS/Android: generate, refine, review, and audit screens, components, tokenized themes, motion, accessibility, dark mode, and M3 migration."
+    },
+    {
+      "name": "flutter-premium-pass",
+      "source": "./plugins/flutter-premium-pass",
+      "description": "Pre-ship pass for Flutter features: what-happened/undo/next checks, cross-screen consistency, break-it-on-purpose failure states, delight budget, and ethical progression."
     }
   ]
 }
