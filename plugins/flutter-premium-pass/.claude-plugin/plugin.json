@@ -1,0 +1,22 @@
+{
+  "name": "flutter-premium-pass",
+  "displayName": "Flutter Premium Pass",
+  "version": "1.0.0",
+  "description": "Pre-ship pass for Flutter features: what-happened/undo/next checks, cross-screen consistency, break-it-on-purpose failure states, delight budget, and ethical progression.",
+  "author": {
+    "name": "Raza Abbas"
+  },
+  "homepage": "https://github.com/razankv13/flutter-mobile-skills",
+  "repository": "https://github.com/razankv13/flutter-mobile-skills",
+  "license": "MIT",
+  "keywords": [
+    "flutter",
+    "mobile",
+    "ux",
+    "pre-ship",
+    "polish",
+    "review"
+  ],
+  "documentationUrl": "https://github.com/razankv13/flutter-mobile-skills#readme",
+  "supportUrl": "https://github.com/razankv13/flutter-mobile-skills/issues"
+}

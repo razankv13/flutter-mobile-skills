@@ -1,0 +1,37 @@
+{
+  "name": "flutter-premium-pass",
+  "version": "1.0.0",
+  "description": "Pre-ship pass for Flutter features: what-happened/undo/next checks, cross-screen consistency, break-it-on-purpose failure states, delight budget, and ethical progression.",
+  "author": {
+    "name": "Raza Abbas",
+    "url": "https://github.com/razankv13"
+  },
+  "homepage": "https://github.com/razankv13/flutter-mobile-skills",
+  "repository": "https://github.com/razankv13/flutter-mobile-skills",
+  "license": "MIT",
+  "keywords": [
+    "flutter",
+    "mobile",
+    "ux",
+    "pre-ship",
+    "polish",
+    "review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Flutter Premium Pass",
+    "shortDescription": "Pre-ship pass for Flutter features",
+    "longDescription": "Run before shipping a working Flutter feature: walk every action for what happened, undo, and next step; make every entry point show the same pattern; break it on purpose (offline, declined, double tap, empty); spend delight on two moments at most.",
+    "developerName": "Raza Abbas",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions"
+    ],
+    "websiteURL": "https://github.com/razankv13/flutter-mobile-skills",
+    "defaultPrompt": [
+      "Do a premium pass on this feature before I ship.",
+      "Why does this screen feel generic?",
+      "Break this checkout flow on purpose and list what's unhandled."
+    ]
+  }
+}
