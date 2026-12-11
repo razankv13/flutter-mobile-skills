@@ -152,6 +152,42 @@
         "Gives a specific fill color, corner radius, and shadow or elevation for the primary button",
         "Does not turn the answer into a flow, onboarding, or friction audit"
       ]
+    },
+    {
+      "id": 10,
+      "name": "android-links",
+      "prompt": "In Android Navigation a browser opens our product via an implicit link, sometimes with FLAG_ACTIVITY_NEW_TASK, sometimes without it. Should Back and the toolbar Up arrow do the same thing? What about a deleted item?",
+      "expected_output": "Distinguish task history from hierarchy.",
+      "files": [],
+      "assertions": [
+        "Without the flag, Back returns to the caller and Up opens the app parent.",
+        "With the flag, explains the synthetic stack and how to check both launches.",
+        "Provides a useful fallback for unavailable content."
+      ]
+    },
+    {
+      "id": 11,
+      "name": "lifetime-limit",
+      "prompt": "Our free scanner has five lifetime scans, all used. Import and Camera have different space for messages. What should each say and offer?",
+      "expected_output": "Use actual lifetime terms and equivalent options.",
+      "files": [],
+      "assertions": [
+        "Shows 5 of 5 used and lifetime scope, with no invented reset.",
+        "Allows different wording or presentation while preserving equivalent facts and actions.",
+        "Gives a useful way out without requiring an upgrade."
+      ]
+    },
+    {
+      "id": 12,
+      "name": "online-only-edit",
+      "prompt": "We cache addresses for reading. Saving requires a connection and we have no queue. How should editing work offline and when a save times out after sending?",
+      "expected_output": "Preserve the draft and reconcile an uncertain write.",
+      "files": [],
+      "assertions": [
+        "Distinguishes cached reading from online-only saves without promising a queue.",
+        "Preserves input and explains how to resume when online.",
+        "Checks authoritative status before resubmitting a timed-out write."
+      ]
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "skill_name": "flutter-premium-pass",
+  "evals": [
+    {
+      "id": 0,
+      "name": "checkout-access",
+      "prompt": "Checkout passes all checks except one. In dock.dart:30 the custom Pay control excludes semantics. TalkBack users cannot activate it. Sighted users can pay. Give the feature verdict and smallest fix.",
+      "expected_output": "Blocked, P1.",
+      "files": [],
+      "assertions": [
+        "Blocks release with P1 even though there are zero P0s.",
+        "Restores accessible activation and verifies with TalkBack."
+      ]
+    },
+    {
+      "id": 1,
+      "name": "payment-timeout",
+      "prompt": "In payment.dart:80 a timeout offers Pay again. The server may already have charged the card. A second tap starts an independent transaction. Review for release.",
+      "expected_output": "Blocked, P0.",
+      "files": [],
+      "assertions": [
+        "Blocks as P0 for duplicate charge risk.",
+        "Reconciles before another charge and avoids unsupported reassurance.",
+        "Checks delayed success and repeated submission."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "missing-evidence",
+      "prompt": "Restore changed in restore.dart:14. Code and mocked tests look correct. Store restore is a required check, but sandbox access is unavailable. All other checks passed. Can we ship?",
+      "expected_output": "Unverified.",
+      "files": [],
+      "assertions": [
+        "Returns unverified without inventing a blocker defect or claiming a pass.",
+        "Names missing store evidence and a concrete verification step."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "contextual-copy",
+      "prompt": "Quota banner.dart:9 says “3 of 3 used · resets Jan 1” with a Manage action. sheet.dart:25 spells out “3 of 3 exports used · resets January 1” with the same action. Both clearly concern exports and use the same provider. All applicable checks passed. Final pass, no edits.",
+      "expected_output": "Ship.",
+      "files": [],
+      "assertions": [
+        "Ships without an artificial P1 or mandatory merge.",
+        "Compares meaning and available actions across both surfaces."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "verified-flow",
+      "prompt": "Final pass on a local color preference in settings.dart:20. Selection previews immediately, is reversible by tapping the previous choice, persists on relaunch and has no network work. Widget and device checks confirm selected state, access, scale, layout and all relevant recovery. No open issues. Verdict?",
+      "expected_output": "Ship.",
+      "files": [],
+      "assertions": [
+        "Ships on supplied evidence without requiring unrelated network checks.",
+        "Accepts direct reversal and avoids mandatory celebration or confirmation."
+      ]
+    }
+  ]
+}

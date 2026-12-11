@@ -1,6 +1,6 @@
 {
   "name": "flutter-premium-pass",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Pre-ship pass for Flutter features: what-happened/undo/next checks, cross-screen consistency, break-it-on-purpose failure states, delight budget, and ethical progression.",
   "author": {
     "name": "Raza Abbas",
@@ -19,9 +19,11 @@
   ],
   "skills": "./skills/",
   "interface": {
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
     "displayName": "Flutter Premium Pass",
     "shortDescription": "Pre-ship pass for Flutter features",
-    "longDescription": "Run before shipping a working Flutter feature: walk every action for what happened, undo, and next step; make every entry point show the same pattern; break it on purpose (offline, declined, double tap, empty); spend delight on two moments at most.",
+    "longDescription": "Check a working Flutter feature for feedback, reversal, consistency and recovery. Report observed blockers, missing verification and readiness for the reviewed feature.",
     "developerName": "Raza Abbas",
     "category": "Productivity",
     "capabilities": [

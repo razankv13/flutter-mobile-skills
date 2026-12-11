@@ -183,4 +183,4 @@ Frame budget is 16.67ms at 60fps and 8.33ms at 120fps; exceeding it drops frames
 - Multiple animation runtimes added for ornamental use.
 - Custom fragment shaders that are not simple. Impeller precompiles its shaders; it does not eliminate all raster or runtime jank. Verify renderer/platform support against the SDK in use; keep shaders cheap.
 
-Profile in profile mode on a physical device before claiming smoothness.
+Before claiming smoothness, profile the same interaction on a physical device in profile mode. Report the device, refresh rate, workload, UI and raster times and missed frames against the product budget or a comparable baseline. Without a trace, report risk only.

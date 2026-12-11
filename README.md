@@ -11,9 +11,9 @@ Agent skills that help Claude Code, Codex, and other coding agents build mobile 
 
 | Skill | What it covers | Try asking |
 |-|-|-|
-| [premium-flutter-ui](plugins/premium-flutter-ui/skills/premium-flutter-ui/SKILL.md) | Flutter screens and components for iOS and Android: `ThemeData` and `ThemeExtension` tokens, Material 3, motion, accessibility, text scale and RTL, dark mode, edge-to-edge, and critique of generic "AI-looking" UI. | "Review this Flutter screen for accessibility and polish." |
-| [mobile-ux](plugins/mobile-ux/skills/mobile-ux/SKILL.md) | How the app behaves: onboarding, sign-in and recovery, navigation and back, forms, permissions, notifications, paywalls, errors and offline, account deletion, AI features, and friction audits. | "Where should the paywall go in my app?" |
-| [flutter-premium-pass](plugins/flutter-premium-pass/skills/flutter-premium-pass/SKILL.md) | Pre-ship pass on a working Flutter feature: what happened / undo / next on every action, one pattern per situation across entry points, failure states broken on purpose, a two-moment delight budget, and ethical progression. | "Do a premium pass on this feature before I ship." |
+| <img src="plugins/premium-flutter-ui/assets/icon.png" width="36" height="36" alt=""> [premium-flutter-ui](plugins/premium-flutter-ui/skills/premium-flutter-ui/SKILL.md) | Flutter screens and components for iOS and Android: `ThemeData` and `ThemeExtension` tokens, Material 3, motion, accessibility, text scale and RTL, dark mode, edge-to-edge, and critique of generic "AI-looking" UI. | "Review this Flutter screen for accessibility and polish." |
+| <img src="plugins/mobile-ux/assets/icon.png" width="36" height="36" alt=""> [mobile-ux](plugins/mobile-ux/skills/mobile-ux/SKILL.md) | How the app behaves: onboarding, sign-in and recovery, navigation and back, forms, permissions, notifications, paywalls, errors and offline, account deletion, AI features, and friction audits. | "Where should the paywall go in my app?" |
+| <img src="plugins/flutter-premium-pass/assets/icon.png" width="36" height="36" alt=""> [flutter-premium-pass](plugins/flutter-premium-pass/skills/flutter-premium-pass/SKILL.md) | Pre-ship pass on a working Flutter feature: what happened / undo / next on every action, consistent outcomes across entry points, failure states broken on purpose, a two-moment delight budget, and ethical progression. | "Do a premium pass on this feature before I ship." |
 
 The first two skills split the work. `premium-flutter-ui` decides how a screen looks and is built. `mobile-ux` decides what the flow does. Each one hands off to the other when a question crosses the line. `flutter-premium-pass` runs last, on a working feature before ship, and uses rules from both.
 
@@ -66,6 +66,18 @@ Design the account deletion flow.
 
 A UI request returns Flutter code built on your theme tokens, plus a short review against the skill's craft rubric. A UX request returns a flow or an audit where every finding names the fix and a "Verify by" step you can run.
 
+## Release decisions in version 2
+
+Ask for a verdict on a specific feature. All three skills use the same order of precedence.
+
+| Verdict | Evidence |
+|-|-|
+| Blocked | An open P0 or P1 remains. A checkout that excludes TalkBack blocks release even when touch works. |
+| Unverified | No known blocker, but a required check is missing. Name the missing evidence. |
+| Ship | All required checks passed. Minor P2 findings can remain. |
+
+The verdict covers the reviewed scope only. Version 2 allows context-specific wording, respects the actual offline and navigation contracts, and requires inspection of rendered redesigns. Verify a corrected layout again at the failing size.
+
 ## How the skills are built
 
 - Rules are concrete. They name the widget, API, or screen they apply to, such as `MediaQuery.paddingOf(context).bottom` for list insets or `PopScope` for unsaved changes.
@@ -75,7 +87,25 @@ A UI request returns Flutter code built on your theme tokens, plus a short revie
 
 ## Evals
 
-`mobile-ux` ships 10 test prompts and 61 pass/fail checks in [`evals/evals.json`](plugins/mobile-ux/skills/mobile-ux/evals/evals.json). The last full run covered the first 5 prompts and their 30 checks: a consult, a flow design, an audit, a mixed UX and UI request, and an audit with no artifact.
+### Version 2 development run
+
+One paired run per prompt on Claude Opus 5.5, high effort. Each answer used a fresh session with automatic discovery disabled. The guided session received the skill instructions and relevant references. A separate session of the same model graded shuffled pairs against hidden criteria. Counts measure adherence to the rubric, including its presentation and attribution requirements. They do not predict production outcomes.
+
+| Suite | Prompts | With guidance | Without guidance |
+|-|-|-|-|
+| [Mobile UX](plugins/mobile-ux/skills/mobile-ux/evals/evals.json) | 13 | 67/70 | 43/70 |
+| [Premium Flutter UI](plugins/premium-flutter-ui/skills/premium-flutter-ui/references/skill-evaluation.md) | 9 | 32/36 | 16/36 |
+| [Flutter Premium Pass](plugins/flutter-premium-pass/skills/flutter-premium-pass/evals/evals.json) | 5 | 11/11 | 9/11 |
+| Combined reviews of two private Flutter features | 2 | 7/8 | 5/8 |
+| Total | 29 | 117/125 | 73/125 |
+
+These are the first results before targeted follow-up edits. Forcing Mobile UX on a styling-only prompt caused two misses. In a separate discovery check the plugin was available, stayed inactive and the answer met both criteria. The other UX miss involved a split sign-in entry. UI misses concerned source attribution and empty-state layout. The combined review missed an existing accessibility safeguard. The private fixtures are excluded from the repository.
+
+Follow-up checks are separate. A revised sign-in audit passed 7/7. The checkout review cited the billing rule but lost a point under the original rubric for allowing scrolling on short screens (4/5). The question screen passed 4/4 and the inbox review passed 3/5. The current checkout criterion permits accessible scrolling when the controls cannot fit. The first-run scores above retain the original grading.
+
+### Earlier Mobile UX run
+
+The earlier run covered the first five prompts and their 30 checks. It included a consult, a flow design, an audit, a mixed UX and UI request and an audit with no artifact.
 
 | Config | Pass rate |
 |-|-|

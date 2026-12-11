@@ -4,7 +4,7 @@ description: "Use for iOS/Android UX flows: onboarding, sign-in, navigation, emp
 license: MIT
 metadata:
   author: Raza Abbas
-  version: "1.3.0"
+  version: "2.0.0"
   tags: "mobile, ux, ios, android, flows"
 ---
 
@@ -84,7 +84,7 @@ Hard rules: decline options are always available, findable, and neutrally worded
 
 ## Output
 
-**Audit** → findings sorted P0 / P1 / P2 (definitions and sample in `references/audit.md`), ordered within each level by likely drop-off, with the fix-first finding named. Rate each issue on its own harm: don't bundle a polish item into a bigger finding, since the team then can't tell what to fix first. Each finding: evidence (screen/step + observed behavior), user harm, minimal behavioral fix, metric that proves the fix. Scope the checklist to the requested flow; mark each item Pass / Fail / Not applicable / Not verified, with a reason for the last two. Screenshots establish visible content only — runtime timing, offline, screen-reader behavior, and recovery stay Not verified without suitable evidence.
+**Audit** → findings sorted P0 / P1 / P2 (definitions and sample in `references/audit.md`), ordered within each level by likely drop-off, with the fix-first finding named when issues exist. Apply the release decision in `references/audit.md` only when asked for readiness. Rate each issue on its own harm: don't bundle a polish item into a bigger finding, since the team then can't tell what to fix first. Each finding: evidence (screen/step + observed behavior), user harm, minimal behavioral fix, metric that proves the fix. Scope the checklist to the requested flow; mark each item Pass / Fail / Not applicable / Not verified, with a reason for the last two. Screenshots establish visible content only — runtime timing, offline, screen-reader behavior, and recovery stay Not verified without suitable evidence.
 
 **Flow design** → numbered step map (entry → value moment → exit), applicable states per step (loading/empty/error/success, N/A with reason), interruption/resume, primary metric + guardrail with a baseline-backed or user-supplied target, else labeled *pending baseline* (`references/flow-design.md`). One flow per deliverable.
 
@@ -119,7 +119,7 @@ Consult:
 Done when every line passes for the chosen mode:
 
 - [ ] Every recommendation passes the wireframe test; visual items are handed off, not prescribed.
-- [ ] Audit: findings are ranked (severity per own harm, ordered within level, fix-first named); every in-scope checklist item has a status; every Pass/Fail cites evidence; every finding has severity, evidence, harm, fix, and metric.
+- [ ] Audit: findings are ranked (severity per own harm, ordered within level, first fix named if issues exist); every in-scope checklist item has a status; every Pass/Fail cites evidence; every finding has severity, evidence, harm, fix, and metric.
 - [ ] Flow design: every step names its states; interruption/resume and back behavior are stated; primary metric + guardrail are present with a baseline or a *pending baseline* label.
 - [ ] Consult: the answer cites the playbook rule and gives one runnable check.
 - [ ] No uplift or behavioral effect is stated as certain; assumptions are listed.

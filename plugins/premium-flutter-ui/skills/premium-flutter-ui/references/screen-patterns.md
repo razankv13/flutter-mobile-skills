@@ -55,7 +55,7 @@ States: no courier assigned yet (contact row shows "Assigning" placeholder, not 
 
 ## Paywall Plan Picker
 
-Rule (from `mobile-ux` Paywall & Upgrade Placement): the billed price is the most prominent price; decline, restore, and terms are visible on the first frame.
+Rule (from `mobile-ux` Paywall & Upgrade Placement): the billed price is the most prominent price; decline is immediately available. Keep restore and terms visible alongside the purchase action when space permits.
 
 Skeleton:
 
@@ -63,7 +63,8 @@ Skeleton:
 - Each card: plan name (`titleMedium`), billed amount with its period ("$89.98 / year", tabular figures) as the strongest price, and the per-period equivalent ("$7.50 / month") in `bodySmall` `onSurfaceVariant` (Mobbin: Bevel, Lifesum, Copilot). Stardust and Givingli lead with the monthly equivalent; that breaks the billed-price rule, so keep the billed amount strongest.
 - Badge: one fact ("Save 37%", "Most popular", "7 days free") in `labelSmall` on a small container overlapping the card's top edge (Mobbin: Bevel, Ahead, Lifesum, Stardust, Copilot). Overlap with a `Stack` (`clipBehavior: Clip.none`) and reserve top padding in the list so the badge never clips.
 - Layout: stacked full-width cards by default (Mobbin: Ahead, Joi, Public, Givingli). Side by side only for 2–3 plans whose name and price fit their column on one line each (Mobbin: Bevel, Stardust, Lifesum); decide with `LayoutBuilder` and `MediaQuery.textScalerOf`, falling back to stacked before any price wraps.
-- Purchase button pinned in `Scaffold.bottomNavigationBar` inside `SafeArea`; the plan list scrolls. Directly under it, one row of `TextButton`s: Restore purchases, Terms, Privacy (Mobbin: Joi, Lifesum, Copilot, Stardust).
+- Keep Restore purchases, Terms and Privacy together below the purchase button (Mobbin: Joi, Lifesum, Copilot, Stardust). Use a centered [Wrap](https://api.flutter.dev/flutter/widgets/Wrap-class.html) of `TextButton`s or stack them so every translated label can grow. Preserve text scale and tap targets.
+- Pin the group in `Scaffold.bottomNavigationBar` inside `SafeArea` only while it leaves room for the plans. When height is tight, put the group in the same scroll view as the plans, with decline still available. At 320 logical pixels, test 1x and 2x text, long translations, RTL and short landscape height. Scroll to and activate each link.
 - Trial timeline: the Status Timeline skeleton above with three steps — today, reminder, charge (date and amount) (Mobbin: pillowtalk, Copilot, Stardust).
 
 States: prices loading (card skeletons at final size; purchase button disabled and labeled "Loading prices"), store unavailable (inline error with retry; close still works), purchase pending (button progress at the same size, cards locked), purchase cancelled or failed (inline message, selection kept), restore finished (snackbar "Purchases restored" or "No purchases to restore"), scaled text (stacked layout, cards grow, button label wraps).
@@ -84,11 +85,11 @@ States: verifying (field read-only, inline progress), wrong or expired code (err
 
 ## Status View (Empty, Error, Offline)
 
-Rule (from `mobile-ux` Empty States and Errors and Recovery): one message, one next action, and only the failed region is replaced.
+Rule (from `mobile-ux` Empty States and Errors and Recovery): one message, one next action, and only the failed region is replaced. In a review, describe the resulting layout. A centered message fits a vacant region. Keep one compact action there and relocate a second button outside the status view unless it is essential to recovery.
 
 Skeleton:
 
-- One shared widget, such as `StatusView(icon:, title:, body:, action:)`, renders every empty, error, and offline state (Mobbin: komoot, timespent, Bluesky Social, Lex, Zomato, Cherrypick, Origin, Fresha, Noom, HYPE). Reuse the project's equivalent when it has one.
+- Reuse a shared widget such as `StatusView(icon:, title:, body:, action:)` where content and recovery needs match (Mobbin: komoot, timespent, Bluesky Social, Lex, Zomato, Cherrypick, Origin, Fresha, Noom, HYPE). Reuse the project's equivalent when it has one.
 - It fills the region whose data is missing — a list body, a sheet, a tab's content — and leaves the `Scaffold`'s app bar, navigation bar, and filters in place. Center a `mainAxisSize: MainAxisSize.min` `Column` in that region; center alignment is correct for status views.
 - Icon at most 48 logical px in `onSurfaceVariant` (optionally on a tinted circle), or no icon (Mobbin: timespent, Bluesky Social, Lex, Zomato, Origin; no icon: komoot, Nike Run Club, Cherrypick). A large illustration suits only a project that already owns an illustration set (Mobbin: Starbucks, Lloyds Mobile Banking).
 - Title `titleMedium`; body `bodyMedium` `onSurfaceVariant`, two lines at 1.0 text scale; action a compact `FilledButton.tonal` (or `FilledButton`) sized to its label, directly under the body (Mobbin: komoot, timespent, Bluesky Social, Lex, Cherrypick, Origin, Fresha, Noom, HYPE). Nike Run Club pins a full-width button at the bottom instead; match that only when the project already places primary buttons there.
@@ -227,7 +228,7 @@ States: loading options (skeleton inside the sheet, not a blank sheet), empty op
 
 ## Navigation Shell
 
-Rule (from `mobile-ux` Navigation & IA): 3-5 primary destinations, state preserved per tab, system back honored, deep links land with a synthesized stack.
+Rule (from `mobile-ux` Navigation & IA): 3-5 primary destinations, state preserved per tab, system back honored, deep links respect the entry task.
 
 Skeleton:
 
@@ -235,7 +236,7 @@ Skeleton:
 - Destinations: icon + label always (no icon-only bar), selected icon filled and unselected outlined from the same icon family, label `labelMedium`. Badges for counts via `Badge` on the icon; count, not a bare dot, when the number matters.
 - Active-tab taps follow the product contract: preserve position, pop to root, or scroll to top. If root reset is specified, `goBranch(index, initialLocation: true)` handles that part; implement scrolling separately.
 - Android back first honors the active branch navigator. At branch root, follow the existing app policy rather than inventing a first-tab redirect. Intercept with `PopScope` only when required: `canPop: false` affects predictive back, and `onPopInvokedWithResult` reports a pop attempt rather than retroactively vetoing it.
-- Deep links: route definitions declare parents so a link to `/orders/123` builds Orders → Detail; use `redirect` for auth gating, returning to the intended location after sign-in.
+- Deep links should expose the parent route for Up and restore the intended target after authentication. Check Android task flags before constructing a stack. [An implicit link](https://developer.android.com/guide/navigation/design/deep-link#implicit-deep-links-and-the-back-stack) without a new task can return to the caller on Back. Test both launch modes and unavailable content.
 - Full-screen flows (checkout, composer) push above the shell (`parentNavigatorKey: rootNavigatorKey`) so the bar hides and back returns to the originating tab.
 
 States: unauthenticated (redirect, remember target), tab content loading (per-branch skeleton, bar stays interactive), badge count unknown (no badge, never "?"), reduced motion (tab switch without cross-fade), scaled text (test the baseline in `craft-rubric.md` Accessibility Thresholds; labels must remain distinguishable. Use shorter localized labels or an adaptive layout when the framework bar cannot fit them, and preserve full semantic names).

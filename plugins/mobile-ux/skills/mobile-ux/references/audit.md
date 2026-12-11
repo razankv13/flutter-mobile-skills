@@ -6,6 +6,7 @@ Friction checklist, anti-pattern catalog, and a worked example showing the requi
 
 - Friction Audit Checklist
 - Anti-Patterns
+- Severity and release decisions
 - Sample Audit (output shape)
 
 ## Friction Audit Checklist
@@ -21,9 +22,9 @@ Run against the requested flow. Record Pass / Fail / Not applicable / Not verifi
 - [ ] Every wait over ~1s shows status; waits near 10s show progress or allow leaving (Nielsen response-time limits)?
 - [ ] Destructive actions use undo (reversible) or true confirmation (irreversible) — not confirm-everything?
 - [ ] Each in-scope screen has a back path, applicable loading/error/empty states, and a post-success destination?
-- [ ] Same situation, same pattern: every entry point that reaches a limit, error, empty, upgrade, or permission-denied state shows the same component and copy?
-- [ ] System back (Android) and swipe-back (iOS) behave identically to the drawn back affordance on every screen?
-- [ ] Deep-link and notification entries land on exact content with a synthesized back path?
+- [ ] Do entry points preserve the same facts, eligibility and recovery choices even when wording or controls differ?
+- [ ] Do system Back, toolbar Up and swipe-back honor platform history, hierarchy and unsaved work?
+- [ ] Do external entries open the intended content or a useful fallback, preserving the correct return path for that launch mode?
 - [ ] Form fields all justified, pre-filled where possible, validated inline, input preserved on failure?
 - [ ] Every numeric control fits the range, precision, entry frequency, and accessibility needs?
 - [ ] Search pre-query guidance fits the task and privacy needs; suggestions use real data and no-results offers recovery?
@@ -34,7 +35,8 @@ Run against the requested flow. Record Pass / Fail / Not applicable / Not verifi
 - [ ] Settings grouped by intent, toggles apply immediately, common fixes under 4 taps from home?
 - [ ] Export and account deletion self-serve, ≤3 taps, consequences stated, no retention maze?
 - [ ] Shared links open the exact content with and without the app installed?
-- [ ] Offline edits on two devices reconcile without silent loss; new-device sign-in skips onboarding?
+- [ ] Do returning users signing in on a new device recover their state and skip completed onboarding?
+- [ ] Do offline writes follow the actual persistence contract and reconcile supported edits without silent loss?
 - [ ] Permissions requested in context, never at launch; denial leaves app functional?
 - [ ] Notifications map to per-category controls; each tap-through lands on its exact subject?
 - [ ] App resumes mid-task state after being killed?
@@ -61,7 +63,7 @@ Format: symptom — why it hurts — fix.
 - **Navigation mirroring internal structure.** Sections named after the team's modules or tables. — Users can't predict where things live. — Task-based grouping; test findability with naive users.
 - **Interrupting mid-task.** Rating prompts, upsells, announcements during a flow. — Risks breaking task focus when the user is most likely to abandon. — Interrupt only at natural completion boundaries, if at all.
 - **Isolated big asks.** A price or effort request shown cold. — Judged against nothing, it is more likely to read as expensive. — Control the preceding context; anchor deliberately and honestly.
-- **Back-trap navigation.** System back exits the app from deep screens, loops, or discards input. — Breaks the platform contract users rely on reflexively. — Map system back to logical back everywhere; synthesize stacks for deep-link entries.
+- **Back-trap navigation.** Back loops, loses work or bypasses the calling task. Test each launch mode against Platform Back in `playbooks.md`.
 - **Notification spam.** Sends triggered by business goals ("we miss you", feature ads) landing on the home screen. — Spends the trust budget; raises the risk that users disable all notifications or uninstall. — Value-event triggers only, per-category controls, tap lands on exact subject.
 - **Design without a metric.** Flow shipped with no stated behavioral target. — No way to know it worked; debates settle by opinion. — Name the metric and the rationale before building; check it after.
 - **Blank search.** Nothing under the search field until the user types. — All effort on the user; unsure users may leave at the moment of intent. — Pre-query guidance per `playbooks.md` Search (removable recents, browse, or real-data suggestions; an input hint for private or exact-identifier search).
@@ -71,9 +73,17 @@ Format: symptom — why it hurts — fix.
 - **Cold commit control.** Button says "Buy" with the total elsewhere or nowhere. — Uncertainty at the moment of maximum hesitation. — The commit action states the total; choosing quantity/variant and committing form one uninterrupted sequence (`playbooks.md`, Decision & Commit).
 - **Input control mismatched to the task.** A wheel requires excessive scrolling for precise repeated entry. — Extra adjustments increase effort and mistakes. — Choose using range, precision, frequency, and accessibility; one-time text entry is valid when it is easier.
 
-## Sample Audit (output shape)
+## Severity and release decisions
 
-Condensed example of the required audit format. Include only supported findings. The core task is the job the user opened the flow to do (first meditation, placing an order), not a gate on the way to it. P0 requires evidence that the core task cannot complete (a gate that can be passed, however costly, is P1), or a store-policy or legal violation that blocks release (e.g. no in-app account deletion, custom review gate); a dark pattern is at least P1; P1 covers material friction, recovery, or data-integrity risk; P2 is polish without material task impact. Severity follows observed harm, not the pattern name. Split issues whose harm differs (a 2s splash is P2 even when it precedes a no-skip carousel), order findings within a level by likely drop-off, and name the one to fix first.
+Grade each issue by its demonstrated impact on the user's goal. Split different harms, order ties by likely drop-off and name the first fix. A brief splash may be P2 while a forced carousel is P1. A deceptive pattern is at least P1.
+
+- **P0** — Evidence shows a path to lost data or money, an unintended irreversible action, a security or privacy breach, a core task nobody can finish, or a verified release prohibition.
+- **P1** — A supported path fails, recovery breaks, or material friction impedes the task. A checkout that works by touch but excludes TalkBack is P1.
+- **P2** — Localized friction or polish leaves the task and essential access intact. A harmless difference alone is no finding.
+
+For a release decision on the reviewed scope, **Blocked** takes precedence if any P0 or P1 remains. Otherwise return **Unverified** if any required check lacks evidence, or **Ship** if all required checks passed. P2 alone permits Ship. List missing checks and the evidence needed even when blocked. Missing evidence alone has no severity.
+
+## Sample Audit (output shape)
 
 > **Flow audited:** Recipe app — first launch to first saved recipe (7 screens, from screen recording).
 >

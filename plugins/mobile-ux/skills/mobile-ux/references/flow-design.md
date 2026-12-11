@@ -10,6 +10,8 @@ How to pick and baseline the metric, and a worked sample showing the required fl
 
 ## Choosing The Metric
 
+For an uncertain default, give representative users the same realistic task without explaining the control. Record completion, errors and recovery. Compare with the current flow and watch a guardrail such as accidental commits. Report observations separately from measured effects.
+
 One flow, one primary metric, chosen before any step is drawn. Pick from the layer the flow lives in:
 
 | Flow type | Primary metric | Guardrail metric |
