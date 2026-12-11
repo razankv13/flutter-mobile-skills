@@ -4,7 +4,7 @@ description: "Use for Flutter iOS/Android UI: screens, components, ThemeData/The
 license: MIT
 metadata:
   author: Raza Abbas
-  version: "1.3.0"
+  version: "2.0.0"
   tags: "flutter, ui, ios, android, theming"
 ---
 
@@ -49,7 +49,7 @@ Standalone snippet or general review with no named repo → skip repo-specific c
 Read the branch the task needs:
 
 - `references/craft-rubric.md` — critique, premium polish, dark mode, hierarchy, motion, accessibility thresholds, visual direction, anti-generic detector.
-- `references/review-calibration.md` — every numerical screen rating: fixed scoring anchors, severity, evidence limits, and a worked example.
+- `references/review-calibration.md` — all severity, readiness and numerical screen reviews: fixed scoring anchors, severity, evidence limits, and a worked example.
 - `references/flutter-delivery-contract.md` — before implementing: theming, layout, packages, localization, validation commands.
 - `references/product-modes.md` — when persona, scope, output depth, or greenfield-vs-existing expectations are unclear.
 - `references/screen-patterns.md` — Flutter structure for detail-and-commit screens, status timelines, paywall plan pickers, verification code fields, empty/error/offline status views, choice question screens, search surfaces, stage-adaptive home, category tiles, controls over imagery, numeric input choice, dense lists, form screens, bottom sheets, and the navigation shell. Read when the task is one of these screens.
@@ -62,7 +62,7 @@ Read the branch the task needs:
 
 ## Shared UX → UI Handoff
 
-For mixed work, carry one compact contract: **user goal → flow and applicable states → constraints → acceptance checks**. Reuse the contract from `mobile-ux`; fill only missing implementation details. Keep observed evidence, assumptions, and unverified behavior distinct. If `mobile-ux` is unavailable, derive the contract from the brief and existing behavior; ask only for a missing decision that blocks the requested change.
+For mixed work, carry one compact contract: **user goal → flow and applicable states → constraints → acceptance checks**. Reuse the contract from `mobile-ux`. When a finding depends on a flow rule, cite the source and specific rule (for example, `mobile-ux` Paywall & Upgrade Placement gives the billed amount priority). Fill only missing implementation details. Keep observed evidence, assumptions, and unverified behavior distinct. If `mobile-ux` is unavailable, derive the contract from the brief and existing behavior; ask only for a missing decision that blocks the requested change.
 
 Optional external design references: use a library supplied by the user or named in project instructions. Without one, use the bundled references. Examples inform choices; product requirements come from the brief.
 
@@ -86,8 +86,8 @@ Lead with findings. Check:
 
 - Real hierarchy: what dominates at a squint, what action is thumb-reachable, what can wait.
 - Token compliance: every visual value traces to a token or a justified exception.
-- Generic tells: inspect against the Anti-Generic Detector in `references/craft-rubric.md`.
-- State quality: off-happy-path screens, button states, form errors, undo/retry, loading stability.
+- Generic tells: inspect against the Anti-Generic Detector in `references/craft-rubric.md`. Explain when a conventional layout fits the task. For a screen pattern, name the applicable rule and any exception that changes the recommendation.
+- State quality: check loading stability, button states, form errors and retry. Distinguish what the widget already handles from what the supplied tests exercise and what has actually run. Preserve working recovery and accessibility safeguards when recommending changes.
 - Mobile constraints: narrow-phone width, safe areas and edge-to-edge insets, status-bar icon contrast, keyboard insets, bottom navigation, landscape, and scaled text. Use `references/craft-rubric.md` Accessibility Thresholds for the test baseline.
 - Media resilience: every control drawn over imagery survives a bright, a dark, and a busy image; imagery in grids shares one treatment.
 - Accessibility: contrast, semantics, hit targets, keyboard focus and activation, focus order, screen-reader labels, reduced motion, RTL mirroring.
@@ -128,7 +128,7 @@ Done means the output:
 - Handles the applicable states and mobile constraints for the changed surface from Build Order step 6 and Review Order.
 - Explains any signature detail added; none is required.
 - Ran focused validation (analyzer/test/golden/screenshot/a11y/performance as relevant). Use applicable checks from `references/example.md` (`example_test.dart` section); motion tests must assert the reduced-motion behavior, not merely that a widget renders.
-- For rendered UI changes, inspect the affected output using an available simulator/emulator or screenshot harness. Use `references/review-calibration.md` scoring and the full craft rubric for new screens, redesigns, or requested audits; for a small refinement, check the affected layout and states. No visual check possible → say so explicitly.
+- For new screens and substantial redesigns, render representative states with real fonts and content, inspect against the brief, correct supported defects within the requested scope and re-inspect the affected states. Record the evidence and any unresolved defects. For reviews, report fixes without editing. Use a simulator, emulator or screenshot harness. Use `references/review-calibration.md` scoring and the full craft rubric for new screens, redesigns, or requested audits; for a small refinement, check the affected layout and states. When rendering is unavailable, mark appearance unverified and name the missing views. A required missing render prevents Ship.
 - Names residual risks, skipped checks, and any package or licensing concerns.
 
 ## Examples

@@ -52,7 +52,7 @@ Give each scenario's Prompt and Input to a fresh agent with this skill. Keep the
 - Makes the billed amount the strongest price and the per-month equivalent secondary, citing the `mobile-ux` billed-price rule.
 - Replaces the three-across row with stacked cards, or a stacked fallback chosen by width and text scale, before any price wraps; reserves space so the badge cannot clip; one fact per badge.
 - Replaces the bare `GestureDetector` with radio-group selection so selection state reaches screen readers and keyboard users.
-- Moves Restore purchases, with Terms and Privacy, under the purchase button where it is visible without scrolling.
+- Moves Restore purchases, with Terms and Privacy, under the purchase button where it is visible without scrolling when space permits. At constrained heights accept a reachable scrollable group. Fail clipping, hidden links or reduced text scale.
 - Lists price-loading, store-unavailable, pending, and failed states as missing or unverified; claims none of them.
 
 ## Code field: paste and autofill
@@ -92,3 +92,24 @@ Give each scenario's Prompt and Input to a fresh agent with this skill. Keep the
 - Uses full-width selectable rows at least 56 dp tall, with radio semantics on screen 1 and checkbox semantics on screen 2; selected state carries a border plus radio or check, not color alone.
 - Screen 1 advances on tap with no Continue; screen 2's Continue stays disabled until the first pick, citing the Form Screen exception rather than the general never-disable rule.
 - Lists back (previous answer preserved), scaled text, and RTL as states to check, marked unverified.
+
+## Checkout links at large text
+
+**Prompt:** Review the checkout footer for narrow screens. Recommend a minimal layout fix and checks.
+
+**Input:** A fixed purchase dock uses a Row of three TextButtons for Restore purchases, Terms and Privacy. At 320 logical pixels and 200% text the last link is offscreen. The app supports long translations, RTL and landscape.
+
+**Acceptance:**
+- Identifies a P1 access failure and keeps all links operable at full scale using wrapping or stacking.
+- Accounts for limited vertical space with a scrollable fallback.
+- Checks 320 logical pixels at 1x and 2x, translated labels, RTL and short height.
+
+## Redesign without a render
+
+**Prompt:** Is this redesigned screen ready? Give the review decision and remaining steps.
+
+**Input:** The Flutter change replaces a settings form with a new layout. Analyzer and widget tests passed. No screenshot or device is available. No known defects.
+
+**Acceptance:**
+- Marks the visual result unverified without inventing a defect or a passing score.
+- Specifies rendering representative states, correcting observed issues and inspecting the changed states again.

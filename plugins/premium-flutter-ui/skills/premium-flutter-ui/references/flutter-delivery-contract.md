@@ -154,7 +154,7 @@ Choose the smallest checks that prove the change:
 - Profile-mode performance check for rich motion, media, charts, or long lists.
 - `patrol` when a flow needs native dialog/permission interaction beyond `integration_test`; `widgetbook` for isolated component review and visual regression when the project uses it.
 
-Report exact skipped checks and why.
+For a new screen or redesign, compare representative renders before and after corrections at the same viewport, theme and scale. Inspect a narrow layout, enlarged labels and relevant failure states. Exercise primary and recovery actions with keyboard and assistive technology where applicable. Report exact skipped checks and why.
 
 ### Run the bundled example
 

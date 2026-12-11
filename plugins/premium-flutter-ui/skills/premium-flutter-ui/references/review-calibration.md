@@ -22,9 +22,11 @@ Scores: 0–3 broken; 4–6 substantial defects; 7–8 solid with localized gaps
 
 ## Severity
 
-- **P0:** task can cause data loss, an unintended irreversible action, or a security/privacy failure.
-- **P1:** a core task or supported access path fails: inaccessible activation, unreadable essential text, clipped commit control, or no recovery from a normal error.
-- **P2:** localized friction or craft inconsistency with the task and essential access intact.
+- **P0** — Evidence shows a path to lost data or money, an unintended irreversible action, a security or privacy breach, a core task nobody can finish, or a verified release prohibition.
+- **P1** — A supported path fails, recovery breaks, or material friction impedes the task. A checkout that works by touch but excludes TalkBack is P1.
+- **P2** — Localized friction or polish leaves the task and essential access intact. A harmless difference alone is no finding.
+
+For a release decision on the reviewed scope, **Blocked** takes precedence if any P0 or P1 remains. Otherwise return **Unverified** if any required check lacks evidence, or **Ship** if all required checks passed. P2 alone permits Ship. List missing checks and the evidence needed even when blocked. Missing evidence alone has no severity.
 
 ## Worked example: saved-address form
 

@@ -68,11 +68,11 @@ Tapping search is a moment of intent, often without a precise query. A blank scr
 
 ## Errors and Recovery
 
-- Every error message answers: what happened, why (if knowable), whether the user's data or money is safe, what the user can do now. Blame the system, not the user. "Something went wrong" with no action fails all four.
+- Every error message answers: what happened, why (if knowable), what is known or still uncertain about affected data or money, what the user can do now. Blame the system, not the user. "Something went wrong" with no action fails all four.
 - Preserve user input across every failure.
 - Offer retry in place: the error replaces only the region whose data failed, while the tab bar, filters, and already-loaded content stay usable (Mobbin: Fresha, Noom, HYPE, Sesame). A full-screen error the user must back out of is a dead end.
-- Offline: distinguish "no connection" from "server error"; queue reversible actions locally and sync when possible; show what is stale vs. current.
-- Server or unknown errors add a support route (contact, help link) beside retry, since retrying alone may never succeed (Mobbin: Lloyds Mobile Banking, Noom, KOHO). Offline errors need only Try again.
+- Distinguish offline from service failure. Label stale read-only content. For online-only saves, preserve the draft, explain the connection requirement and offer to resume after reconnecting. A cache alone cannot queue writes. See [Flutter offline design](https://docs.flutter.dev/app-architecture/design-patterns/offline-first).
+- Server or unknown errors add a support route (contact, help link) beside retry, since retrying alone may never succeed (Mobbin: Lloyds Mobile Banking, Noom, KOHO). A failed offline read can offer Try again. For uncertain writes, reconcile first.
 - Duplicate submits: a submit is idempotent or blocked while pending; a second tap never creates a second order, message, or charge.
 - Timeouts: the outcome is unknown, not failed. Reconcile (check server state) before offering retry, and say "checking" rather than "failed".
 - Partial success: in a batch (upload 10 photos, send to 5 people) report which items succeeded, keep them, and retry only the failed ones.
@@ -83,7 +83,7 @@ Tapping search is a moment of intent, often without a precise query. A blank scr
 
 Principle 9 in `SKILL.md` picks the mechanism by what the action destroys, not by its name: archiving a conversation is undone (Mobbin: LinkedIn, Fiverr); archiving a savings goal that removes its balances is confirmed (Mobbin: Copilot).
 
-- Undo: act immediately, then show a message naming the object (with a count when more than one) and the past-tense verb, with one Undo action ("Conversation archived · Undo", "2 conversations archived · Undo") (Mobbin: LinkedIn, Fiverr, Starbucks, Quo, Notion Mail).
+- A visible direct reversal, such as changing a preference back, can suffice. Otherwise act immediately, then show a message naming the object (with a count when more than one) and the past-tense verb, with one Undo action ("Conversation archived · Undo", "2 conversations archived · Undo") (Mobbin: LinkedIn, Fiverr, Starbucks, Quo, Notion Mail).
 - Confirmation: the title is the verb as a question ("Archive goal?"), the body states what is lost and what survives ("History is kept; balances are removed"), and the confirm button repeats the verb (Archive, Delete account) (Mobbin: Copilot, Insight Timer, Orbit, Vestiaire Collective).
 - Verify by: listing every destructive action with its mechanism and what it destroys; each undo message names the object and the verb; each confirm button is a verb.
 
@@ -152,8 +152,8 @@ Back is platform behavior, not a button you draw. Flows that ignore it break on 
 
 Android:
 
-- System back (button, gesture, predictive back) must always map to the app's logical back — same destination as the visible back affordance.
-- Back from the root screen exits the app; never trap the user in a loop or re-show the same screen.
+- System Back follows task history. Toolbar Up follows the app hierarchy. For [Android Navigation implicit links](https://developer.android.com/guide/navigation/design/deep-link#implicit-deep-links-and-the-back-stack) without `FLAG_ACTIVITY_NEW_TASK`, Back returns to the calling app and Up opens the parent in your app. With the flag, Navigation builds a stack from nested start destinations. Check custom routers against the actual launch behavior.
+- Let the system handle Back at the task root. Avoid loops and forced exits.
 - Back never silently discards typed input. Unsaved-work screens intercept back with save/discard, or auto-save as draft.
 - Back closes transient surfaces first (sheet, dialog, search overlay), then navigates.
 
@@ -165,9 +165,9 @@ iOS:
 
 Entry without a back stack (applies to both platforms):
 
-- Deep links, notification taps, home-screen widgets, and app shortcuts land the user mid-hierarchy. Synthesize a sensible back/up path to the logical parent — back must never exit the app from three levels deep or land on a blank screen.
+- Deep links, notifications, widgets and shortcuts should open the intended content. Provide an in-app route to the parent while respecting the return path above.
 - If the linked content is gone (deleted, expired, no permission), show an explanatory fallback with a route into the app — never a raw error or empty screen.
-- Verify by: pressing system back on every screen and after every deep-link/notification entry; opening a link to deleted content; starting input, pressing back, relaunching — input survives or user chose to discard.
+- Verify by: opening a browser link with and without a new task, testing Back and Up on separate launches, opening a notification and a deleted target, and checking that leaving a draft preserves it or requires an explicit discard.
 
 ## Notifications & Re-Engagement
 
@@ -187,14 +187,14 @@ A notification is an interruption spent from a limited trust budget. Every send 
 - Place the paywall after a value moment (the first completed "aha" action from Onboarding; finishing setup is not one), at a natural task boundary — never mid-task, and never as the first screen a new user meets (unless the product is paid-only and says so honestly).
 - Anchor with the user's own investment: show the things they built, saved, or tracked (contrast + IKEA effect with real data, not marketing claims).
 - State free-tier limits up front at the start of use; hitting an undisclosed limit mid-task reads as a bait-and-switch.
-- Limit-hit copy carries the count and the reset date ("3 of 3 exports used · resets 1 Jan"), never a bare "You've reached your limit". Every entry point that can hit the limit shows the same sheet with the same copy and an upgrade action; a text-only sheet is a dead end.
+- Use the entitlement source for count and scope. Give a reset date only for a known renewal (“3 of 3 exports used · resets 1 Jan”). For lifetime allowances say “5 of 5 lifetime scans used”. Keep facts and options consistent across entry points. Adapt the wording and controls to the space. Offer a useful exit and an upgrade only where available.
 - The decline path is visible from the first frame (no delayed close button), one tap, and neutrally worded.
 - One ask per success moment: a paywall, rating prompt, or permission request each gets its own boundary, never stacked on the same completion. After decline, the app keeps every promise the free tier made.
 - Trial paywalls show a three-step timeline above the purchase action: today (what unlocks) → reminder (a named day before the trial ends) → charge (date and amount) (Mobbin: pillowtalk, Copilot, Stardust). The action names the trial length ("Start 7-day free trial") (Mobbin: Bevel, Stardust, Copilot). The app sends the reminder on the day it named; cancel path per the Hard rules in `SKILL.md`.
 - Before purchase, state what the user gets, price, billing period, and renewal terms, and how to cancel (App Store Review Guideline 3.1.2; Google Play Subscriptions policy). The price the user will be charged is the most prominent price.
-- Restore purchases is visible on the paywall without scrolling (Mobbin: Copilot, Stardust, Ahead, Joi, Lifesum); App Store Review Guideline 3.1.1 requires a restore mechanism for restorable purchases. Android: also re-query Play Billing purchases at launch, so a reinstall restores access without a tap.
+- Keep Restore purchases near the purchase action and visible without scrolling when space permits. At large text or limited height, keep the entire group reachable by scrolling (Mobbin: Copilot, Stardust, Ahead, Joi, Lifesum); App Store Review Guideline 3.1.1 requires a restore mechanism for restorable purchases. Android: also re-query Play Billing purchases at launch, so a reinstall restores access without a tap.
 - Preselect the plan your purchase data shows most buyers choose (Principle 2). Shipping apps split here — annual preselected (Mobbin: Bevel, Ahead, Givingli, Stardust), monthly preselected (Mobbin: Public, Lifesum) — and nothing visible decides between them; without purchase data, list the default as an assumption and test it.
-- Verify by: tracing where the paywall appears relative to the value moment; declining and confirming full free-tier function; counting cancel steps vs. subscribe steps; restoring on a fresh install with a paid sandbox account (access returns, no new charge); confirming the trial reminder arrives on the named day.
+- Verify by: comparing renewing, lifetime and unknown reset cases across entry points without inventing dates, tracing where the paywall appears relative to the value moment; declining and confirming full free-tier function; counting cancel steps vs. subscribe steps; restoring on a fresh install with a paid sandbox account (access returns, no new charge); confirming the trial reminder arrives on the named day.
 
 ## Settings & Account
 
@@ -228,9 +228,9 @@ A user leaving must be able to take their data and be sure the deletion happened
 
 - State follows the account: a change on one device is visible on another within the sync interval, and the interval is stated where it matters (drafts, progress).
 - Conflicts resolve without data loss: last-writer-wins only for trivially reversible fields; for content, keep both versions and let the user choose.
-- Offline edits queue with a visible pending marker and sync on reconnect; sync errors surface once, with retry, never as a modal on every launch.
+- Only promise background sync when a durable queue supports the operation. Show pending state after local persistence, then reconcile on reconnect. Keep failed edits recoverable. For cached reads or online-only writes follow Errors and Recovery.
 - New-device sign-in restores the user to their state, not to onboarding.
-- Verify by: editing the same item on two devices offline, reconnecting both, and confirming neither edit is lost; signing in on a fresh device and checking onboarding is skipped.
+- Verify by: checking cached reads and unsent drafts offline. For queued writes, restart before reconnecting and confirm conflicting edits survive. Sign in on a fresh device and confirm the account state returns without repeating completed onboarding.
 
 ## AI Features
 
