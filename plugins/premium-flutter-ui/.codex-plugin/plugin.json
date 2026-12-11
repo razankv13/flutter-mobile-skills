@@ -9,6 +9,8 @@
   "keywords": ["flutter", "ui", "ios", "android", "material3", "theming", "accessibility", "motion"],
   "skills": "./skills/",
   "interface": {
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
     "displayName": "Premium Flutter UI",
     "shortDescription": "Generate and review premium Flutter UI",
     "longDescription": "Build and review polished Flutter screens for iOS and Android: tokenized ThemeData and ThemeExtension systems, motion, accessibility, text scale and RTL, dark mode, edge-to-edge, M2 to M3 migration, and anti-generic UI critique.",

@@ -1,5 +1,6 @@
 {
   "name": "mobile-ux",
+  "icon": "./assets/icon.png",
   "displayName": "Mobile UX",
   "version": "2.0.0",
   "description": "Behavioral UX for iOS/Android apps: flow design, friction audits, and consults on onboarding, paywalls, permissions, account deletion, errors, and notifications.",

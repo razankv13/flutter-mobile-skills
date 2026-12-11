@@ -9,6 +9,8 @@
   "keywords": ["mobile", "ux", "ios", "android", "flutter", "onboarding", "paywall", "audit"],
   "skills": "./skills/",
   "interface": {
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
     "displayName": "Mobile UX",
     "shortDescription": "Behavioral UX for iOS/Android apps",
     "longDescription": "Design flows, run friction audits, and answer UX questions for mobile apps: onboarding, paywalls, permissions, account deletion, errors, notifications. Behavior and flows only; visuals go to a UI skill.",

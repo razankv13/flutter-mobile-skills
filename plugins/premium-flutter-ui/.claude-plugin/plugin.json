@@ -1,5 +1,6 @@
 {
   "name": "premium-flutter-ui",
+  "icon": "./assets/icon.png",
   "displayName": "Premium Flutter UI",
   "version": "2.0.0",
   "description": "Premium Flutter UI for iOS/Android: generate, refine, review, and audit screens, components, tokenized themes, motion, accessibility, dark mode, and M3 migration.",

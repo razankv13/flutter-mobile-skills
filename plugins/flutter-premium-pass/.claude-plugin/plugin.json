@@ -1,5 +1,6 @@
 {
   "name": "flutter-premium-pass",
+  "icon": "./assets/icon.png",
   "displayName": "Flutter Premium Pass",
   "version": "2.0.0",
   "description": "Pre-ship pass for Flutter features: what-happened/undo/next checks, cross-screen consistency, break-it-on-purpose failure states, delight budget, and ethical progression.",

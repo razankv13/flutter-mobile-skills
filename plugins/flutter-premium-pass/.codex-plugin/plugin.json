@@ -19,6 +19,8 @@
   ],
   "skills": "./skills/",
   "interface": {
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
     "displayName": "Flutter Premium Pass",
     "shortDescription": "Pre-ship pass for Flutter features",
     "longDescription": "Check a working Flutter feature for feedback, reversal, consistency and recovery. Report observed blockers, missing verification and readiness for the reviewed feature.",
