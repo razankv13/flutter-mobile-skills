@@ -77,7 +77,7 @@ gets for free: focusable, activated by Enter/Space, and showing a visible focus 
 | Reduce motion | `MediaQuery.disableAnimationsOf(context)` | Remove spatial motion and repeating animation; use instant state changes, or a brief non-spatial fade when the product access contract permits it. Keep progress understandable with a static indicator and localized status text. |
 | Bold text (iOS) | `MediaQuery.boldTextOf(context)` | Flutter `Text` applies this setting to its effective style; verify layout and explicitly styled spans. Handle the setting manually for `RichText`/custom text rendering that bypasses `Text`. |
 | High contrast | `MediaQuery.highContrastOf(context)` | Provide a higher-contrast scheme through `MaterialApp.highContrastTheme`/`highContrastDarkTheme`; when deriving it with `ColorScheme.fromSeed`, retain the product seed and set `contrastLevel: 1.0`. Verify essential boundaries as well as text. |
-| Screen reader | `MediaQuery.accessibleNavigationOf(context)` | Auto-dismissing snackbars and timeouts become persistent, or get longer durations. |
+| Screen reader | `MediaQuery.accessibleNavigationOf(context)` | Remove timeouts or lengthen them. It is a hint (iOS sets it for VoiceOver and Switch Control), so never make a timed message the only way to act. Undo: `flutter-delivery-contract.md` Layout And Navigation. |
 
 `disableAnimationsOf` is the one reduced-motion accessor. Use it everywhere; the older
 `MediaQuery.of(context).disableAnimations` rebuilds on every MediaQuery change.

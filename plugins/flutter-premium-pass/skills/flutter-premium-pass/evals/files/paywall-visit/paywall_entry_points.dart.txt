@@ -1,0 +1,20 @@
+import 'package:flutter/material.dart';
+
+import 'paywall_screen.dart';
+import 'premium_controller.dart';
+
+void openFromSettings(BuildContext context, PremiumController premium) =>
+    _open(context, premium);
+
+void openFromRemoveAds(BuildContext context, PremiumController premium) =>
+    _open(context, premium);
+
+void openFromHousehold(BuildContext context, PremiumController premium) {
+  premium.select(Plan.familyYearly);
+  _open(context, premium);
+}
+
+void _open(BuildContext context, PremiumController premium) =>
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => PaywallScreen(premium: premium)),
+    );

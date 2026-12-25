@@ -20,7 +20,7 @@ Each skill is a set of short, checkable rules. A rule gets merged when it:
 
 | Skill | Entry point | Rules |
 |-|-|-|
-| premium-flutter-ui | `plugins/premium-flutter-ui/skills/premium-flutter-ui/SKILL.md` | `references/*.md` |
+| premium-flutter-ui | `plugins/premium-flutter-ui/skills/premium-flutter-ui/SKILL.md` | `references/*.md`, evals in `evals/evals.json` |
 | mobile-ux | `plugins/mobile-ux/skills/mobile-ux/SKILL.md` | `references/*.md`, evals in `evals/evals.json` |
 | flutter-premium-pass | `plugins/flutter-premium-pass/skills/flutter-premium-pass/SKILL.md` | Release decisions and failure checks, evals in `evals/evals.json` |
 
@@ -46,7 +46,7 @@ python scripts/check_skills.py
 
 It checks that manifests parse, versions match, and each `SKILL.md` has valid frontmatter. CI runs the same script plus `claude plugin validate .` and the Agent Skills spec validator.
 
-Run the affected scenarios with and without the skill. Include pass counts and denominators in the pull request. Use the `evals/evals.json` prompts for Mobile UX and Flutter Premium Pass, and the prompts and inputs in `references/skill-evaluation.md` for Premium Flutter UI.
+Run the affected scenarios with and without the skill. Include pass counts and denominators in the pull request. Use the prompts in each skill's `evals/evals.json`. Dart fixtures end in `.dart.txt` because the Claude Directory rejects `.dart` files; drop the `.txt` when copying them into a test project.
 
 Use fresh sessions with the same model, settings and evidence. Hide assertions and expected outputs. For a negative routing prompt (`expected_skill: null`), enable discovery and verify that the skill stays inactive. Force-loading it tests a different question. Shuffle paired answers before independent grading. Record evidence for each pass, misses and unavailable runs separately. Report focused reruns separately from the original run.
 

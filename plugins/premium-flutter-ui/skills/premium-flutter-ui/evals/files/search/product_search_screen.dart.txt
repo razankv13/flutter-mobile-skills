@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+
+class Product {
+  const Product(this.id, this.name, this.price);
+  final String id;
+  final String name;
+  final String price;
+}
+
+class ProductSearchScreen extends StatefulWidget {
+  const ProductSearchScreen({super.key, required this.search, required this.onOpen});
+
+  final Future<List<Product>> Function(String query) search;
+  final void Function(Product product) onOpen;
+
+  @override
+  State<ProductSearchScreen> createState() => _ProductSearchScreenState();
+}
+
+class _ProductSearchScreenState extends State<ProductSearchScreen> {
+  @override
+  Widget build(BuildContext context) => const Scaffold(body: SizedBox.shrink());
+}

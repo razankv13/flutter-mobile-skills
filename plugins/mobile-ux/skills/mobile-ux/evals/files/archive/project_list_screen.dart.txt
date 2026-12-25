@@ -1,0 +1,46 @@
+import 'package:flutter/material.dart';
+
+class Project {
+  const Project(this.id, this.name);
+  final String id;
+  final String name;
+}
+
+abstract class ProjectRepository {
+  Future<List<Project>> loadActive();
+  Future<void> archive(String id);
+  Future<void> restore(String id);
+}
+
+class ProjectListScreen extends StatefulWidget {
+  const ProjectListScreen({super.key, required this.repository});
+
+  final ProjectRepository repository;
+
+  @override
+  State<ProjectListScreen> createState() => _ProjectListScreenState();
+}
+
+class _ProjectListScreenState extends State<ProjectListScreen> {
+  List<Project> _projects = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    widget.repository.loadActive().then((projects) {
+      if (mounted) setState(() => _projects = projects);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Projects')),
+    body: ListView.builder(
+      itemCount: _projects.length,
+      itemBuilder: (context, index) {
+        final project = _projects[index];
+        return ListTile(key: ValueKey(project.id), title: Text(project.name));
+      },
+    ),
+  );
+}

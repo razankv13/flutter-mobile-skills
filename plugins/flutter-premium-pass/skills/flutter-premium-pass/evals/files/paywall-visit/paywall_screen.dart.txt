@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+
+import 'premium_controller.dart';
+
+class PaywallScreen extends StatelessWidget {
+  const PaywallScreen({super.key, required this.premium});
+
+  final PremiumController premium;
+
+  Future<void> _buy(BuildContext context) async {
+    final bought = await premium.buy();
+    if (bought && context.mounted) Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: premium,
+    builder: (context, _) => Scaffold(
+      appBar: AppBar(
+        leading: const CloseButton(),
+        title: const Text('Premium'),
+      ),
+      body: RadioGroup<Plan>(
+        groupValue: premium.plan,
+        onChanged: (value) {
+          if (value != null && !premium.busy) premium.select(value);
+        },
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            const RadioListTile<Plan>(
+              value: Plan.individualYearly,
+              title: Text('Individual'),
+              subtitle: Text(r'$19.99 per year'),
+            ),
+            const RadioListTile<Plan>(
+              value: Plan.familyYearly,
+              title: Text('Family, up to 6 people'),
+              subtitle: Text(r'$29.99 per year'),
+            ),
+            if (premium.error case final message?)
+              Semantics(liveRegion: true, child: Text(message)),
+          ],
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.all(16),
+        child: FilledButton(
+          onPressed: premium.busy ? null : () => _buy(context),
+          child: Text(
+            premium.busy
+                ? 'Opening the store…'
+                : premium.plan == Plan.familyYearly
+                ? r'Get Family · $29.99 per year'
+                : r'Get Individual · $19.99 per year',
+          ),
+        ),
+      ),
+    ),
+  );
+}

@@ -2,8 +2,8 @@
   "name": "flutter-premium-pass",
   "icon": "./assets/icon.png",
   "displayName": "Flutter Premium Pass",
-  "version": "2.0.0",
-  "description": "Pre-ship pass for Flutter features: what-happened/undo/next checks, cross-screen consistency, break-it-on-purpose failure states, delight budget, and ethical progression.",
+  "version": "2.2.0",
+  "description": "Pre-ship pass for Flutter features: state tracing, what-happened/undo/next checks, cross-screen consistency, break-it-on-purpose failure states, and a fresh reviewer for money, access and stored data.",
   "author": {
     "name": "Raza Abbas"
   },

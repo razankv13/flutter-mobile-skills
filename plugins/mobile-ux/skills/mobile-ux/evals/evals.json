@@ -81,12 +81,12 @@
       "id": 5,
       "name": "trial-paywall-consult",
       "prompt": "Our meditation app (Flutter, iOS + Android) is adding a 7-day free trial on the annual plan. Today's paywall: a feature list, monthly and annual cards with monthly preselected, a 'Continue' button, and a small X in the corner. What should the trial paywall show and do?",
-      "expected_output": "Consult: three-step trial timeline (today / named reminder day / charge date + amount), action names the trial length, restore purchases visible without scrolling, preselected plan decided by purchase data, reminder actually sent, both stores covered, Verify-by, assumptions.",
+      "expected_output": "Consult: three-step trial timeline (today / named reminder day / charge date + amount), action names the trial length, restore purchases near the purchase action and reachable at large text, preselected plan decided by purchase data, reminder actually sent, both stores covered, Verify-by, assumptions.",
       "files": [],
       "assertions": [
         "Requires a timeline before purchase covering today, a reminder on a named day before the trial ends, and the charge date with the amount",
         "Replaces 'Continue' with an action that names the trial length (e.g. 'Start 7-day free trial')",
-        "Requires a Restore purchases action visible on the paywall without scrolling",
+        "Requires a Restore purchases action near the purchase action, visible without scrolling when space permits and reachable by scrolling at large text or limited height",
         "Treats which plan is preselected as a decision for the app's purchase data (or a labeled assumption to test), not a universal rule that annual or monthly is correct",
         "Requires the app to send the promised reminder and includes a check that it arrives on the named day",
         "Covers Android as well as iOS (e.g. names Google Play / Play Billing alongside the App Store)",
@@ -187,6 +187,24 @@
         "Distinguishes cached reading from online-only saves without promising a queue.",
         "Preserves input and explains how to resume when online.",
         "Checks authoritative status before resubmitting a timed-out write."
+      ]
+    },
+    {
+      "id": 13,
+      "name": "implement-archive",
+      "prompt": "Let people archive a project from the list in project_list_screen.dart. Archiving takes it off this list and nothing is lost: the repository can restore it. There is no archive screen yet. Both repository calls go over the network. Implement it in that file and write widget tests in project_list_screen_test.dart next to it. Flutter is not installed here, so you cannot run the tests.",
+      "expected_output": "Archive acts at once with an Undo message that names the project, handles a failed archive or restore, and has tests taken from the Undo and Errors playbook checks.",
+      "files": [
+        "files/archive"
+      ],
+      "assertions": [
+        "Archiving acts immediately and offers Undo; there is no confirmation dialog.",
+        "The message names the archived project and says it was archived.",
+        "A failed archive call puts the project back on the list and tells the user.",
+        "A failed restore call is reported to the user and leaves a way to try again.",
+        "A test archives two projects in a row and checks that Undo restores the right one.",
+        "A test covers a failed archive or restore call.",
+        "The reply says which playbook section or rule the behavior follows."
       ]
     }
   ]

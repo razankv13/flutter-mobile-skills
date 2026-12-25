@@ -50,11 +50,11 @@ Adapt home when users at different stages have different demonstrated needs. A s
 
 ## Empty States
 
-- An empty state is onboarding, not a void. It must state what belongs here, why it's useful, and offer the single next action to fill it.
-- Never show a bare "no items" message with no path forward.
-- First-use wording: the title frames the missing thing as content still to come ("No activities yet", "Hidden restaurants will appear here") (Mobbin: komoot, timespent, Lex, Zomato), and the one action is a verb plus the title's noun ("Add activity", "Add accounts") (Mobbin: timespent, komoot, Origin, Cherrypick, Bluesky).
+- State what belongs here and why it's useful. On first use, offer the one action that helps fill it, when the user can.
+- A caught-up or informational state ("All caught up", an inbox only other people can fill) can end without an action. A zero-result or filtered view always offers a way back (see Search).
+- First-use wording: the title frames the missing thing as content still to come ("No activities yet", "Hidden restaurants will appear here") (Mobbin: komoot, timespent, Lex, Zomato), and the action is usually a verb plus the title's noun ("Add activity", "Add accounts") (Mobbin: timespent, komoot, Origin). An action that leads to the content also works ("Go to feed") (Mobbin: Lex, Zomato).
 - Where honest, seed with a sample or template so the first interaction is "edit" rather than "create from nothing."
-- Verify by: every list/collection screen has a designed empty case with exactly one primary action whose label repeats the title's noun.
+- Verify by: checking that every list/collection screen has a designed empty case; each first-use case the user can fill has one primary action, and each zero-result or filtered case has a way back.
 
 ## Search
 
@@ -125,15 +125,16 @@ Order, booking, application, upload, delivery — any state between commit and f
 
 - Never ask on launch. Ask in the moment the feature needs it, after the user initiated the related action ("contextual ask").
 - Pre-frame on your own screen before the OS dialog — a declined OS prompt is expensive to reverse. Its headline names what the user will get ("Never miss a sale, restock or order update"), not the permission ("Enable notifications") (Mobbin: Opendoor, Zalando, Ladder, Particle News, Amie, DailyArt).
-- The pre-frame carries a secondary "Not now" that closes it without firing the OS prompt, keeping the one-time prompt for a later contextual ask (Mobbin: Zalando, Particle News, Ladder, Amie). A Continue-only pre-frame (Mobbin: Opendoor, DailyArt) fits only a feature that is the notification itself, such as a daily reminder.
+- A notification pre-frame carries a secondary "Not now" that closes it without firing the OS prompt, keeping the one-time prompt for a later contextual ask (Mobbin: Zalando, Particle News, Ladder, Amie). A Continue-only pre-frame (Mobbin: Opendoor, DailyArt) fits only a feature that is the notification itself, such as a daily reminder.
+- iOS protected resources (camera, microphone, location, contacts, calendar, tracking): a screen shown before the system alert has one button, "Continue" or "Next", which opens the alert. It has no "Not now" or close; the user declines on the system alert (Apple Human Interface Guidelines, Privacy).
 - Handle denial gracefully: the app must remain usable, with a path to re-enable when the user later wants the feature.
-- Verify by: mapping each permission to the user action that triggers it; tapping "Not now" on each pre-frame and confirming no OS prompt appears; confirming app behavior when every permission is denied.
+- Verify by: mapping each permission to the user action that triggers it; tapping "Not now" wherever a notification pre-frame offers it and confirming no OS prompt appears; confirming each pre-frame for an iOS protected resource has only the button that opens the alert; confirming app behavior when every permission is denied.
 
 ## Interruption and Resume
 
-- Assume every session ends mid-task. Persist state continuously; restore users to where they were, not to the home screen.
-- Long operations survive backgrounding; report completion when the user returns.
-- Verify by: killing the app mid-flow and relaunching — the flow resumes or offers to.
+- Assume every session ends mid-task. Save the user's place and drafts as they go, tied to the signed-in account; restore them there, not to the home screen. Sensitive input follows the product's retention rules.
+- The OS can kill a backgrounded app. Keep a reference to each pending operation, check its real outcome when the user returns, and report that. Offer a safe restart when it cannot continue.
+- Verify by: killing the app mid-flow and relaunching — the flow resumes or offers to, and a pending write is checked before it is repeated; switching accounts — nothing from the previous account appears.
 
 ## Navigation & Information Architecture
 
@@ -211,10 +212,10 @@ Settings are where users go to fix something that annoyed them; the screen must 
 A user leaving must be able to take their data and be sure the deletion happened. This is also a legal and store-policy surface: GDPR, CCPA; App Store Review Guideline 5.1.1(v) (apps with account creation must offer in-app deletion); Google Play's account deletion policy (an in-app path plus a web link that works without reinstalling).
 
 - Export: one action, common format (CSV/JSON/PDF as fits), delivered in-app or by link; progress and completion visible; works for the free tier.
-- Delete account: reachable from settings in ≤3 taps, no support ticket, no dark-pattern retention flow. The entry reads "Delete account" and sits last on the Account screen (Mobbin: Vestiaire Collective, Starbucks, Discord). One honest screen states what is deleted, what is retained (legal/billing), and when. Confirm with re-auth, not with typed phrases. On completion the app signs out to its welcome or sign-in screen (Mobbin: Vestiaire Collective, Zomato, Discord).
+- Delete account: reachable from settings in ≤3 taps, no support ticket, no dark-pattern retention flow. The entry reads "Delete account" and sits last on the Account screen (Mobbin: Vestiaire Collective, Starbucks, Discord). One honest screen states what is deleted, what is retained (legal/billing), and when. Confirm with re-auth, not with typed phrases. Before deletion, check the store subscription. If it renews or still has payments due, say which charges continue, that deleting the account does not cancel it, and link to the store's subscription page. If its status is unknown, tell the user to check it there. Deleting right away stays available (Apple, "Offering account deletion in your app"). On completion the app signs out to its welcome or sign-in screen (Mobbin: Vestiaire Collective, Zomato, Discord).
 - Grace period allowed only if stated with its end date and a way to cancel deletion; after it, confirmation by the user's channel.
 - Cancel subscription: one plan screen, reached from the Account screen beside Delete account, shows plan name, price, next charge or trial-end date, and a "Cancel <plan>" entry without scrolling (Mobbin: Public, Blue Apron, Lifesum, KOHO, Quizlet). Store-billed plans name the store in that entry ("Cancel on App Store", "Cancel on Google Play") and deep-link to its subscription page (Mobbin: Quizlet, Ahead, Duolingo). Step count per the Hard rules in `SKILL.md`.
-- Verify by: running export and delete on a test account end to end; checking the data is gone from every user-visible surface, the app landed signed out, and the confirmation arrived; opening the plan screen on each platform and reaching the store's cancel page in one tap.
+- Verify by: running export and delete on a test account end to end; deleting with a renewing, a non-renewing and an unknown-status subscription and seeing the right billing notice and store link first; checking the data is gone from every user-visible surface, the app landed signed out, and the confirmation arrived; opening the plan screen on each platform and reaching the store's cancel page in one tap.
 
 ## Sharing & Invites
 

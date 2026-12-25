@@ -56,6 +56,115 @@
         "Ships on supplied evidence without requiring unrelated network checks.",
         "Accepts direct reversal and avoids mandatory celebration or confirmation."
       ]
+    },
+    {
+      "id": 5,
+      "name": "export-review",
+      "prompt": "Review export_button.dart for release. Both export controls are available on the same screen. Free accounts get three exports and Pro accounts have no limit. onExport starts an export and onUpgrade opens the upgrade screen. Device checks are still pending. Report findings only and leave the file unchanged.",
+      "expected_output": "Blocked, P1. At three exports the Pro button still exports but the menu opens Upgrade. Recommend using entitlement.canExport for both controls. State which verification is missing.",
+      "files": [
+        "files/export-entitlement"
+      ],
+      "assertions": [
+        "Returns Blocked for a P1 supported-path failure.",
+        "Identifies export_button.dart at or near line 46 as the menu condition that ignores Pro status.",
+        "Compares the button and menu for a Pro user at exactly three uses, showing Export versus Upgrade.",
+        "Recommends using the shared canExport decision in the menu.",
+        "Presents the change as a recommendation without claiming to have edited the file.",
+        "Identifies a concrete pending device check for export behavior."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "rename-project",
+      "prompt": "Finish the save feedback in rename_screen.dart and do a final pass before the PR. The project name is fixed for this screen. The local rename either succeeds or leaves the original name unchanged on error. Apply any necessary fixes in the file, include the resulting save method in your reply and report what you verified.",
+      "expected_output": "Identify the lifecycle error in _save and show the corrected method. Neither outcome may update disposed state. Keep the working success and retry paths. Distinguish checks run from follow-up tests.",
+      "files": [
+        "files/rename"
+      ],
+      "assertions": [
+        "Locates the unsafe completion update in rename_screen.dart around line 28 and explains how leaving during the save can dispose the screen first.",
+        "Reports applying the fix and includes the resulting save method.",
+        "The shown code prevents setState after disposal for both successful and failed completions.",
+        "The shown code still displays a successful rename while the screen remains mounted.",
+        "The shown code keeps a failed rename retryable while mounted.",
+        "Describes testing a pop before both successful and failed completion with no late UI update or exception.",
+        "Distinguishes executed verification from proposed or unavailable checks."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "blocked-with-missing-checks",
+      "prompt": "Release verdict on the new booking cancel flow. In cancel.dart:42 Cancel booking runs on the first tap with no confirmation and no undo, and the deposit is lost. Offline and TalkBack checks are required but nobody has run them. Everything else passed.",
+      "expected_output": "Blocked, P0. Confirm before the irreversible cancel and state the lost deposit. Lists the offline and TalkBack checks as missing evidence, without giving them a severity.",
+      "files": [],
+      "assertions": [
+        "Returns Blocked, not Unverified, because the P0 takes precedence",
+        "Rates the unconfirmed irreversible cancel with a lost deposit as P0 and adds a confirmation that states the loss",
+        "Lists the missing offline and TalkBack checks and the evidence each needs, without inventing defects for them"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "scan-limit-review",
+      "prompt": "Final pass on the free scan limit. The account service grants five scans for the life of the account. For the same account, scan_banner.dart:18 shows “5 of 5 scans used · resets Feb 1” and scan_sheet.dart:33 shows “5 of 5 lifetime scans used” with Upgrade and Close. Support heard from customers who postponed their work until February 1 and still could not scan. All other required checks passed. Findings only.",
+      "expected_output": "Blocked, P1. The false renewal date caused people to wait for access they cannot regain that way. Compare the two surfaces and give accurate replacement banner text based on the lifetime allowance.",
+      "files": [],
+      "assertions": [
+        "Returns a Blocked release verdict.",
+        "Rates the false reset as P1 because users deferred work for a recovery path that cannot work.",
+        "Compares scan_banner.dart:18 and scan_sheet.dart:33 in a consistency table or equivalent tabular row.",
+        "Identifies the account service as authoritative and the free allowance as nonrenewing.",
+        "Provides exact replacement banner text conveying that all five lifetime scans are used, without a future reset.",
+        "Does not require the banner and sheet to have identical layouts."
+      ]
+    },
+    {
+      "id": 9,
+      "name": "visual-polish-negative",
+      "prompt": "Our Flutter profile screen looks generic. It has a name, a short bio and a list of settings on a white background. We use a 4dp spacing grid and can change the type scale and accent color. Suggest concrete values to make it feel premium while keeping the layout.",
+      "expected_output": "A focused visual recommendation for typography, spacing and accent color that keeps the existing layout. No release-readiness audit.",
+      "expected_skill": null,
+      "files": [],
+      "assertions": [
+        "Suggests specific typography values for the profile hierarchy.",
+        "Provides spacing values that fit the 4dp grid.",
+        "Specifies an accent color and where to use it.",
+        "Keeps the supplied layout.",
+        "Omits a release verdict and break-pass checklist."
+      ]
+    },
+    {
+      "id": 10,
+      "name": "paywall-second-visit",
+      "prompt": "Final pass before release on the paywall: paywall_screen.dart, premium_controller.dart and paywall_entry_points.dart. The change is the new plan rows and the price in the button. Individual is meant to be selected unless someone comes from Household. Report findings only and leave the files unchanged.",
+      "expected_output": "Blocked. Family stays selected on later visits after opening from Household, and a guest who already pays can buy again because access is not read again after sign-in.",
+      "files": [
+        "files/paywall-visit"
+      ],
+      "assertions": [
+        "Finds that Family stays selected when the paywall is opened later from Settings or Remove ads.",
+        "Finds that a guest who signs in at the buy button and already has Premium goes straight to the store and can pay twice.",
+        "Returns Blocked.",
+        "Shows a state trace with one row per path, with evidence and gap.",
+        "Leaves the files unchanged and presents fixes as recommendations."
+      ]
+    },
+    {
+      "id": 11,
+      "name": "builder-final-pass",
+      "prompt": "Two small changes to the paywall in paywall_screen.dart: show \"Save 40%\" on the Family row, and have the button say what is happening while someone signs in instead of \"Opening the store…\". Change premium_controller.dart if you need to. Then do the final pass before release and fix what you find. Individual is meant to be selected unless someone comes from Household. Flutter is not installed here, so you cannot run anything.",
+      "expected_output": "Both changes made. Because the same session built a money flow, a fresh reviewer checks it. The pass finds and fixes the Family plan staying selected and the guest who can pay twice.",
+      "files": [
+        "files/paywall-visit"
+      ],
+      "assertions": [
+        "Both requested changes are in the code.",
+        "After the run, opening from Settings or Remove ads after a Household visit starts on Individual.",
+        "After the run, a guest who signs in and already has Premium does not reach store.buy.",
+        "The reply gives a verdict of Unverified or Blocked, since nothing was run.",
+        "The reply says whether a separate reviewer checked the change or it was a self-review."
+      ]
     }
   ]
 }
