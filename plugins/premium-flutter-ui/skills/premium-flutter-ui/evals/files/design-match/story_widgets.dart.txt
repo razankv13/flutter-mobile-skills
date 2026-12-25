@@ -1,0 +1,22 @@
+import 'package:flutter/material.dart';
+
+class DiscountTag extends StatelessWidget {
+  const DiscountTag({super.key, required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Text(label, style: TextStyle(color: colors.error));
+  }
+}
+
+class StoryThumb extends StatelessWidget {
+  const StoryThumb({super.key, required this.image});
+
+  final ImageProvider image;
+
+  @override
+  Widget build(BuildContext context) => Image(image: image, width: 64, height: 64);
+}

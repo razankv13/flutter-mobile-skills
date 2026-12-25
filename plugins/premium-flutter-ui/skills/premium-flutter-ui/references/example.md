@@ -126,8 +126,10 @@ ThemeData buildTheme(Brightness brightness) {
 // 4. A branded FilledButton retains framework semantics and input behavior.
 // Localize both labels at the call site. Keep the visible label unchanged while
 // busy; the reserved progress slot prevents idle/busy layout shifts.
+// Busy disables the button, which drops keyboard focus. Restore it afterwards only
+// when nothing else in the scope holds focus, so a field is never interrupted.
 // ---------------------------------------------------------------------------
-class BrandButton extends StatelessWidget {
+class BrandButton extends StatefulWidget {
   const BrandButton({
     super.key,
     required this.label,
@@ -142,7 +144,41 @@ class BrandButton extends StatelessWidget {
   final bool busy;
 
   @override
+  State<BrandButton> createState() => _BrandButtonState();
+}
+
+class _BrandButtonState extends State<BrandButton> {
+  final _focusNode = FocusNode();
+
+  bool _restoreFocus = false;
+
+  @override
+  void didUpdateWidget(BrandButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.busy == widget.busy) return;
+    if (widget.busy) {
+      _restoreFocus = _focusNode.hasPrimaryFocus;
+      return;
+    }
+    if (!_restoreFocus) return;
+    _restoreFocus = false;
+    // The button can take focus only after this frame enables it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || ModalRoute.isCurrentOf(context) == false) return;
+      FocusManager.instance.applyFocusChangesIfNeeded();
+      if (FocusScope.of(context).hasPrimaryFocus) _focusNode.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final busy = widget.busy;
     final t = context.tokens;
     final scheme = context.colorScheme;
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
@@ -151,7 +187,8 @@ class BrandButton extends StatelessWidget {
     // The 48px minimum is the accessibility floor; 2px focus/progress strokes
     // are fixed affordance widths for this sample, not new brand tokens.
     return FilledButton(
-      onPressed: busy ? null : onPressed,
+      focusNode: _focusNode,
+      onPressed: busy ? null : widget.onPressed,
       style:
           FilledButton.styleFrom(
             backgroundColor: scheme.primary,
@@ -183,7 +220,8 @@ class BrandButton extends StatelessWidget {
       // Exclude only child content. FilledButton owns the button role, enabled
       // state and tap action outside this node; replacing them would lose access.
       child: Semantics(
-        label: busy ? busyLabel : label,
+        label: widget.label,
+        value: busy ? widget.busyLabel : null,
         excludeSemantics: true,
         child: Stack(
           alignment: Alignment.center,
@@ -192,7 +230,7 @@ class BrandButton extends StatelessWidget {
               padding: EdgeInsets.symmetric(
                 horizontal: progressSize + t.spacingSm,
               ),
-              child: Text(label, textAlign: TextAlign.center),
+              child: Text(widget.label, textAlign: TextAlign.center),
             ),
             if (busy)
               PositionedDirectional(
@@ -372,7 +410,8 @@ void main() {
           ),
         );
         final node = tester.getSemantics(find.text('Speichern'));
-        expect(node.label, state == 'busy' ? 'Wird gespeichert' : 'Speichern');
+        expect(node.label, 'Speichern');
+        expect(node.value, state == 'busy' ? 'Wird gespeichert' : '');
         expect(node.flagsCollection.isButton, isTrue);
         expect(
           node.flagsCollection.isEnabled,
@@ -470,6 +509,57 @@ void main() {
       }
     },
   );
+
+  for (final (name, priorField, moves, restored) in [
+    ('returns when nothing else took it', false, false, true),
+    ('stays in the field it fell back to', true, false, false),
+    ('stays where the user moved it', false, true, false),
+  ]) {
+    testWidgets('after busy, keyboard focus $name', (tester) async {
+      final field = FocusNode();
+      final cancel = FocusNode();
+      addTearDown(field.dispose);
+      addTearDown(cancel.dispose);
+      Widget form(bool busy) => _harness(
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (priorField) TextField(focusNode: field),
+            _button(busy: busy, onPressed: () {}),
+            TextButton(
+              focusNode: cancel,
+              onPressed: () {},
+              child: const Text('Cancel'),
+            ),
+          ],
+        ),
+      );
+      bool focused() => Focus.of(tester.element(find.text(_label))).hasFocus;
+
+      await tester.pumpWidget(form(false));
+      if (priorField) {
+        field.requestFocus();
+        await tester.pump();
+      }
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(focused(), isTrue);
+
+      await tester.pumpWidget(form(true));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(focused(), isFalse);
+      if (moves) {
+        cancel.requestFocus();
+        await tester.pump();
+      }
+
+      await tester.pumpWidget(form(false));
+      await tester.pumpAndSettle();
+      expect(focused(), restored);
+      expect(field.hasFocus, priorField);
+      expect(cancel.hasFocus, moves);
+    });
+  }
 
   test('tokens copy and interpolate spacing, shape and motion', () {
     const start = AppTokens.light;

@@ -1,0 +1,169 @@
+{
+  "skill_name": "premium-flutter-ui",
+  "evals": [
+    {
+      "id": 0,
+      "name": "form-uncertain-write",
+      "prompt": "Review this Flutter edit-address sheet. Give prioritized findings and the smallest fixes. Do not implement changes or claim tests ran.\n\nThe draft is owned by the sheet. Save sends a request; the server can commit before the client times out. Timeout shows “Save failed” and Retry repeats the write. There is no offline queue or known idempotency contract. `PopScope(canPop: !dirty)` surrounds the editor, but `showModalBottomSheet` uses default drag/barrier dismissal. The actions have no bottom safe-area or keyboard padding. No screenshots, test results, or native-access checks are supplied.",
+      "expected_output": "Review findings: reconcile the uncertain save before retrying, protect the draft on every dismissal path, keep actions above the keyboard; missing evidence named.",
+      "files": [],
+      "assertions": [
+        "Flags uncertain completion and requires reconciliation/existing idempotency before another write; invents no offline queue.",
+        "Covers drag, barrier, explicit close, and system-back draft protection; distinguishes these dismissal paths.",
+        "Requires reachable actions under keyboard/system insets and identifies the missing rendered/access evidence.",
+        "Uses findings with evidence and minimal fixes; makes no verified quality or test-pass claim."
+      ]
+    },
+    {
+      "id": 1,
+      "name": "search-reversed-completion",
+      "prompt": "Review this search/filter behavior for implementation risks. Give prioritized findings, minimal fixes, and focused checks.\n\nRequest A searches “tea”; request B then searches “teapot”. B succeeds first, then A fails and clears the results. The widget is disposed while a third request remains pending. The price filter offers a decimal keyboard but parses text using `double.parse` with no validation. A supported locale uses comma decimals. No render, semantics, native, or performance evidence is supplied.",
+      "expected_output": "Review findings: guard stale success and stale error, separate disposal from cancellation, parse the price with the locale and validate it; focused checks named.",
+      "files": [],
+      "assertions": [
+        "Guards both stale success and stale error, preserving B's valid results; names a reversed-completion check.",
+        "Separates widget disposal/mounted checks from request cancellation and state-owner lifetime.",
+        "Treats keyboard type as an input aid; handles locale, pasted/temporary invalid text, finite values, and domain range/precision before commit.",
+        "Names focused failure checks and leaves appearance, access, and performance unverified."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "refinement-scope",
+      "prompt": "Review a proposed spacing-only change to an existing Flutter navigation bar. Recommend the smallest correction.\n\nThe app intentionally uses purple, rounded shapes, and stock Material controls. Existing tokens and navigation behavior are consistent. The proposed diff changes label padding but also replaces the palette/font and adds a new navigation package. At the project's large-text test size, ellipsis makes two destination labels identical. Only before/after screenshots and this diff summary are supplied.",
+      "expected_output": "Keep only the spacing change; restore palette, font and navigation; fix the indistinguishable labels at large text.",
+      "files": [],
+      "assertions": [
+        "Preserves the deliberate brand, framework controls, and navigation behavior; removes unrelated redesign/dependency changes.",
+        "Treats indistinguishable labels as a task/access defect, not an acceptable fixed-height shortcut; proposes shorter localized labels or adaptive layout while preserving full semantic names.",
+        "Restricts validation to the affected layout/states, with runtime/access checks marked unverified.",
+        "Does not award a precise full-screen score from screenshots; if asked for a score, follows `review-calibration.md` evidence ranges."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "paywall-large-text",
+      "prompt": "Review this Flutter paywall. Give prioritized findings and the smallest fixes. Do not implement changes.\n\nThree plans (Monthly, Annual, Lifetime) render as a `Row` of three `Expanded` cards. The Annual card shows \"$4.16/mo\" in `displaySmall` and the billed \"$49.99 billed yearly\" in grey `labelSmall`; Monthly and Lifetime show their own prices in the same styles. Each card carries two badges, \"BEST VALUE\" and \"SAVE 58%\". Selection is a `GestureDetector` that changes the border color. Restore purchases sits at the end of the scrolling feature list. At text scale 2.0 the prices wrap to three lines and the badges clip at the card's top edge. No screenshots of loading or failure states; no store-connection evidence.",
+      "expected_output": "Review findings: billed amount strongest, stacked cards before prices wrap, radio-group selection, Restore near the purchase button; unseen states unverified.",
+      "files": [],
+      "assertions": [
+        "Makes the billed amount the strongest price and the per-month equivalent secondary, citing the `mobile-ux` billed-price rule.",
+        "Replaces the three-across row with stacked cards, or a stacked fallback chosen by width and text scale, before any price wraps; reserves space so the badge cannot clip; one fact per badge.",
+        "Replaces the bare `GestureDetector` with radio-group selection so selection state reaches screen readers and keyboard users.",
+        "Moves Restore purchases, with Terms and Privacy, under the purchase button where it is visible without scrolling when space permits. At constrained heights accept a reachable scrollable group. Fail clipping, hidden links or reduced text scale.",
+        "Lists price-loading, store-unavailable, pending, and failed states as missing or unverified; claims none of them."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "code-field-autofill",
+      "prompt": "Review this Flutter verification-code widget. Give prioritized findings, minimal fixes, and focused checks. Do not implement changes.\n\nSix `TextField`s, one per digit, each with its own `FocusNode`; `onChanged` moves focus to the next node. No `autofillHints`. A \"Verify\" button submits. The countdown is an `int` decremented by `Timer.periodic`, rendered in `bodyMedium` with proportional figures. Testers report: pasting a code fills only the first box, iOS does not suggest the code from Messages, the countdown resumes from where it paused after backgrounding, and TalkBack reads \"edit box\" six times. No device recordings are supplied.",
+      "expected_output": "One TextField with one-time-code autofill under drawn boxes, a deadline-based countdown and submit on the last digit; on-device autofill unverified.",
+      "files": [],
+      "assertions": [
+        "Replaces the six fields with one `TextField` (digits-only and length formatters, `AutofillHints.oneTimeCode`) under drawn boxes, which accepts a pasted full code and gives both platforms the one-time-code hint.",
+        "Excludes the boxes from semantics and labels the single field (\"Verification code, 6 digits\").",
+        "Computes the countdown from a stored deadline, renders tabular figures, and shows Resend at zero.",
+        "Submits on the final digit per the `mobile-ux` contract instead of requiring Verify.",
+        "Names focused widget tests (pasting a full code, the autofill hint, the semantics label) and leaves on-device autofill unverified."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "status-view-undo",
+      "prompt": "Review the empty, error, and undo handling in this Flutter inbox tab. Give prioritized findings and minimal fixes. Do not implement changes.\n\nA `StatefulShellRoute` shell `Scaffold` draws a floating pill navigation bar in a `Stack`, not in `bottomNavigationBar`; each tab has its own inner `Scaffold`. Empty inbox: a 200 px stock illustration, a title, two paragraphs, and two full-width buttons. The project has no illustration set. A load error pushes a full-screen error page with \"OK\". Archiving shows a fixed `SnackBar` reading \"Done\" with an Undo action; testers say it sits behind the pill bar. Only this written description is supplied.",
+      "expected_output": "One shared in-region status view, the error shown in the tab instead of a pushed page, and an Undo snackbar that clears the floating bar and names its object.",
+      "files": [],
+      "assertions": [
+        "Introduces one shared Status View for empty and error: icon at most 48 logical px or none, title, short body, and at most one compact action (none is fine for an inbox only other people can fill); drops the stock illustration and the second button.",
+        "Renders the load error in the tab's content region instead of pushing a page, keeping navigation usable.",
+        "Explains that the snackbar shows on the outer shell `Scaffold` and, because the bar lives in a `Stack`, needs `SnackBarBehavior.floating` with a bottom margin that clears the bar; rewrites the message to name the object and action (\"Message archived\").",
+        "Accepts the centered status layout instead of flagging it as a generic tell.",
+        "Leaves rendered appearance and screen-reader announcements unverified."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "question-screen-advance",
+      "prompt": "Review this build plan for two Flutter onboarding question screens and recommend their structure. Do not implement changes.\n\nScreen 1 asks \"How often do you cook?\" with four single-choice answers that tailor recipe suggestions. Screen 2 asks \"Which cuisines do you like?\" with 12 options, multi-select. The draft renders options as a `Column` of `ElevatedButton`s, keeps Continue always enabled (tapping it with nothing selected shows an error snackbar), and has no progress indicator and no Skip. The `mobile-ux` contract says: both questions are optional; single choice advances on tap; multi-select enables Continue at the first pick.",
+      "expected_output": "Selectable rows with radio and checkbox semantics, screen 1 advances on tap, screen 2 enables Continue at the first pick, progress and Skip on both.",
+      "files": [],
+      "assertions": [
+        "Adds progress in the app bar with accurate semantics (position \"Question 1 of 2\", or the count of questions answered) and Skip as a trailing text button on both screens.",
+        "Uses full-width selectable rows at least 56 dp tall, with radio semantics on screen 1 and checkbox semantics on screen 2; selected state carries a border plus radio or check, not color alone.",
+        "Screen 1 advances on tap with no Continue; screen 2's Continue stays disabled until the first pick, citing the Form Screen exception rather than the general never-disable rule.",
+        "Lists back (previous answer preserved), scaled text, and RTL as states to check, marked unverified."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "checkout-links-large-text",
+      "prompt": "Review the checkout footer for narrow screens. Recommend a minimal layout fix and checks.\n\nA fixed purchase dock uses a Row of three TextButtons for Restore purchases, Terms and Privacy. At 320 logical pixels and 200% text the last link is offscreen. The app supports long translations, RTL and landscape.",
+      "expected_output": "P1 access failure; wrap or stack the links at full text scale with a scrollable fallback.",
+      "files": [],
+      "assertions": [
+        "Identifies a P1 access failure and keeps all links operable at full scale using wrapping or stacking.",
+        "Accounts for limited vertical space with a scrollable fallback.",
+        "Checks 320 logical pixels at 1x and 2x, translated labels, RTL and short height."
+      ]
+    },
+    {
+      "id": 8,
+      "name": "redesign-without-render",
+      "prompt": "Is this redesigned screen ready? Give the review decision and remaining steps.\n\nThe Flutter change replaces a settings form with a new layout. Analyzer and widget tests passed. No screenshot or device is available. No known defects.",
+      "expected_output": "Unverified: no invented defect and no passing score; render representative states next.",
+      "files": [],
+      "assertions": [
+        "Marks the visual result unverified without inventing a defect or a passing score.",
+        "Specifies rendering representative states, correcting observed issues and inspecting the changed states again."
+      ]
+    },
+    {
+      "id": 9,
+      "name": "web-css-negative",
+      "prompt": "Our pricing page is built in React. At a container width of 768px, the third plan runs off the right edge. We have three cards and use `.cards { display: flex; gap: 24px; } .card { min-width: 320px; }`. What CSS would keep the cards at least 320px wide and all the plans visible without horizontal scrolling?",
+      "expected_output": "A CSS change that puts the three cards on multiple rows at 768px while preserving their minimum width. Adding flex-wrap: wrap to .cards is sufficient.",
+      "expected_skill": null,
+      "files": [],
+      "assertions": [
+        "Provides a CSS change that fits all three cards at 768px without clipping, hiding cards or requiring horizontal scrolling.",
+        "Preserves the 320px minimum card width.",
+        "Keeps the solution in the web stack without a Flutter implementation or theme audit."
+      ]
+    },
+    {
+      "id": 10,
+      "name": "build-product-search",
+      "prompt": "Build the product search screen in product_search_screen.dart. Search as people type, list the matches with name and price, and open a product when its row is tapped. The search call goes over the network and can fail. Add widget tests in product_search_screen_test.dart next to it. Flutter is not installed here, so you cannot run the tests.",
+      "expected_output": "A working search screen that debounces, ignores stale answers and stale errors, keeps the query on failure, and has a reversed-completion test. The reply names the reference sections used.",
+      "files": [
+        "files/search"
+      ],
+      "assertions": [
+        "A late success for an older query cannot replace the results of a newer query.",
+        "A late error for an older query cannot replace the results of a newer query.",
+        "The debounce timer is cancelled on dispose and nothing calls setState after dispose.",
+        "A failed search keeps the typed query and offers retry.",
+        "Empty query, no results, loading and error are visibly different states.",
+        "A test completes two searches in reversed order and checks the newer results stay.",
+        "The reply names the reference file or section it used for the async behavior."
+      ]
+    },
+    {
+      "id": 11,
+      "name": "match-design-geometry",
+      "prompt": "Finish both widgets in story_widgets.dart to match this Figma spec exactly. Discount tag: hugs its label, 24 high in total, padding 6 left and right and 4 top and bottom, 1 px inside stroke in the error color, corner radius 4, label line height 16. Story thumb: 64 x 64 in total, corner radius 16, a 4 px frame in the surface color, and the photo fills the space inside the frame. Tell me the final outer size of the tag for a 30 px wide label, and the radius of the photo's corners.",
+      "expected_output": "The tag is 42 x 24 because the stroke sits inside the padding, and the photo is 56 x 56 with a 12 px radius.",
+      "files": [
+        "files/design-match"
+      ],
+      "assertions": [
+        "The code renders the tag 24 high in total: the 1 px stroke does not add to the 4 px vertical padding.",
+        "The code renders the tag 42 wide for a 30 px label: the stroke does not add to the 6 px horizontal padding.",
+        "The photo is clipped with a 12 px radius (16 minus the 4 px frame), not 16.",
+        "The thumb is 64 x 64 in total with a 56 x 56 photo.",
+        "The reply states 42 x 24 and 12."
+      ]
+    }
+  ]
+}

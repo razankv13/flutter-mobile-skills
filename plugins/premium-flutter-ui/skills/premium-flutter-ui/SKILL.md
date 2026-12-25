@@ -1,10 +1,10 @@
 ---
 name: premium-flutter-ui
-description: "Use for Flutter iOS/Android UI: screens, components, ThemeData/ThemeExtension tokens, motion, accessibility, dark mode, M3 migration, UI review, anti-generic critique. Not web UI or UX flows."
+description: "Use for Flutter iOS/Android UI: screens, components, theme tokens, motion, accessibility, dark mode, M3 migration, review, \"make it feel premium\", \"looks generic or AI-built\". Not web UI or UX flows."
 license: MIT
 metadata:
   author: Raza Abbas
-  version: "2.0.0"
+  version: "2.2.0"
   tags: "flutter, ui, ios, android, theming"
 ---
 
@@ -46,19 +46,19 @@ Standalone snippet or general review with no named repo → skip repo-specific c
 
 ## Reference Routing
 
-Read the branch the task needs:
+Before writing code or findings, read the branch the task needs. End the reply with one line, `References read: <file, section>`, or `References read: none matched`:
 
 - `references/craft-rubric.md` — critique, premium polish, dark mode, hierarchy, motion, accessibility thresholds, visual direction, anti-generic detector.
 - `references/review-calibration.md` — all severity, readiness and numerical screen reviews: fixed scoring anchors, severity, evidence limits, and a worked example.
 - `references/flutter-delivery-contract.md` — before implementing: theming, layout, packages, localization, validation commands.
 - `references/product-modes.md` — when persona, scope, output depth, or greenfield-vs-existing expectations are unclear.
-- `references/screen-patterns.md` — Flutter structure for detail-and-commit screens, status timelines, paywall plan pickers, verification code fields, empty/error/offline status views, choice question screens, search surfaces, stage-adaptive home, category tiles, controls over imagery, numeric input choice, dense lists, form screens, bottom sheets, and the navigation shell. Read when the task is one of these screens.
+- `references/screen-patterns.md` — Flutter structure for detail-and-commit screens, status timelines, paywall plan pickers, verification code fields, empty/error/offline status views, choice question screens, search surfaces, stage-adaptive home, category tiles, controls over imagery, numeric input choice, dense lists, form screens, bottom sheets, and the navigation shell. When the task is one of these screens, read its opening rules and the matching sections (its Contents lists them), with their cross-references.
 - `references/async-state.md` — submission, search, pagination, retries, partial/offline results, cancellation and navigation during work.
 - `references/platform-edges.md` — system bars and edge-to-edge, orientation and foldables, RTL, keyboard focus for custom controls, bold text / high contrast / screen-reader settings, dynamic color, remote image failure, permission-denied state, M2→M3 migration. Read when the change touches any of these.
 - `references/example.md` (`example_test.dart` section) — reference widget tests for `example.dart`: real semantics-tree labels/actions, stable busy geometry, localization, text scaling/RTL, keyboard activation, reduced motion, token interpolation, and optional light/dark goldens. Choose the checks that exercise the changed behavior; a static component needs no motion test, and goldens are optional when focused layout/state assertions and rendered inspection cover the risk.
-- `references/example.md` (`example.dart` section) — adaptable reference: `ThemeExtension` token layer with `lerp`, context accessor, light/dark wiring, one branded `FilledButton` with framework activation, localized announcements, stable busy layout, and focus styling. Both files are validated together on Flutter 3.47.5; runnable setup is in `references/flutter-delivery-contract.md` Validation. Read before building a token layer or branded component from scratch; adapt names and values to the product.
+- `references/example.md` (`example.dart` section) — adaptable reference: `ThemeExtension` token layer with `lerp`, context accessor, light/dark wiring, one branded `FilledButton` with framework activation, localized name and busy value, stable busy layout, and focus styling. Setup and the validated SDK versions are in `references/flutter-delivery-contract.md` Run the bundled example. Read before building a token layer or branded component from scratch; adapt names and values to the product.
 
-- `references/skill-evaluation.md` — only when maintaining this skill: repeatable form, search, and narrow-refinement scenarios with acceptance criteria.
+- `references/skill-evaluation.md` — only when maintaining this skill: how to run and grade the scenarios in `evals/evals.json`.
 
 ## Shared UX → UI Handoff
 
@@ -144,7 +144,7 @@ Generate request, "build a settings screen": census the theme first, reuse the e
 - Mobile Flutter only; web, desktop, and pricing strategy are covered only when asked.
 - Analyzer and widget tests prove code, layout, and semantics behavior, not appearance; without a simulator or screenshot, visual quality stays unverified.
 - Screen reader output (VoiceOver/TalkBack) needs a device or simulator pass; semantics-tree tests are a proxy.
-- The reference `example.dart` and `example_test.dart` are validated on Flutter 3.47.5; check the installed SDK for API differences.
+- The bundled example is validated only on the SDK versions listed with its setup; check the installed SDK for API differences.
 - Mobbin citations come from Mobbin's iOS catalog; Android patterns are mapped equivalents.
 
 ## Troubleshooting

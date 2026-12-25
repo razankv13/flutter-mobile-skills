@@ -4,7 +4,7 @@ description: "Use for iOS/Android UX flows: onboarding, sign-in, navigation, emp
 license: MIT
 metadata:
   author: Raza Abbas
-  version: "2.0.0"
+  version: "2.2.0"
   tags: "mobile, ux, ios, android, flows"
 ---
 
@@ -37,12 +37,13 @@ Pick one mode per request, read its reference, and produce its output shape (see
 | "Audit / review this flow", friction hunt | **Audit** | `references/audit.md`, then the playbook for each screen type in the flow |
 | "Design / redesign this flow" | **Flow design** | `references/flow-design.md`, then the playbook for each screen type the flow passes through |
 | Single question or single screen ("where should the paywall go?", "is this empty state OK?") | **Consult** | The playbook for each decision point asked about |
+| Build, change or fix behavior in code | **Implement** | The playbook section for each behavior the change touches, before writing code |
 
 Compound request: a question whose answer needs new screens or steps is Flow design; several independent questions are one Consult each; a question plus a visual ask is Consult plus the UI hand-off.
 
 Audits need a flow artifact (screens, flow map, recording, or written flow description). Missing → ask for one first, and say why: an app name alone is not auditable because the live flow varies by version, platform, region, and running experiments, so an audit from memory reviews a flow the user may not ship.
 
-Playbooks (per-flow rules, each ending in "Verify by"):
+Playbooks (per-flow rules, each ending in "Verify by"). Read a file's opening rules, then only the sections the request needs (its Contents lists them), with their cross-references and checks:
 
 - `references/playbooks.md` — onboarding, lifecycle-adaptive home, empty states, search, errors, undo & confirmation, forms and choice screens, decision & commit screens, post-action status & tracking, permissions, interruption/resume, navigation & IA, platform back & deep-link entry, notifications & re-engagement, paywall placement, settings & account, data export/deletion, sharing & invites, multi-device & sync, AI features.
 - `references/playbooks-lifecycle.md` — sign-up/sign-in & recovery, session expiry, lists/feeds & refresh, app updates & migration, rating & review prompts, platform consent prompts (Android 13 notifications, iOS provisional, ATT), screen size/rotation, localization, assistive-technology behavior, validating a change.
@@ -84,11 +85,13 @@ Hard rules: decline options are always available, findable, and neutrally worded
 
 ## Output
 
-**Audit** → findings sorted P0 / P1 / P2 (definitions and sample in `references/audit.md`), ordered within each level by likely drop-off, with the fix-first finding named when issues exist. Apply the release decision in `references/audit.md` only when asked for readiness. Rate each issue on its own harm: don't bundle a polish item into a bigger finding, since the team then can't tell what to fix first. Each finding: evidence (screen/step + observed behavior), user harm, minimal behavioral fix, metric that proves the fix. Scope the checklist to the requested flow; mark each item Pass / Fail / Not applicable / Not verified, with a reason for the last two. Screenshots establish visible content only — runtime timing, offline, screen-reader behavior, and recovery stay Not verified without suitable evidence.
+**Audit** → findings sorted P0 / P1 / P2 (definitions and sample in `references/audit.md`), ordered within each level by likely drop-off, with the fix-first finding named when issues exist. Apply the release decision in `references/audit.md` only when asked for readiness. Rate each issue on its own harm: don't bundle a polish item into a bigger finding, since the team then can't tell what to fix first. Each finding: evidence (screen/step + observed behavior), user harm, minimal behavioral fix, metric that proves the fix. Scope the checklist to the requested flow; assess every item and report the statuses as its opening paragraph describes. Screenshots establish visible content only — runtime timing, offline, screen-reader behavior, and recovery stay Not verified without suitable evidence.
 
 **Flow design** → numbered step map (entry → value moment → exit), applicable states per step (loading/empty/error/success, N/A with reason), interruption/resume, primary metric + guardrail with a baseline-backed or user-supplied target, else labeled *pending baseline* (`references/flow-design.md`). One flow per deliverable.
 
 **Consult** → the answer first, the playbook rule it rests on, one "Verify by" check the user can run, and a note on which part of their question fell outside the evidence given. Name a metric only when the answer changes a flow's behavior; baseline it per `references/flow-design.md` or mark it *pending baseline*; see Examples.
+
+**Implement** → the working change. Turn each applicable "Verify by" line of the sections you read into a test, or into a named manual check when a test cannot reach it. The reply names those sections.
 
 Every mode ends by listing assumptions made from missing context. For mixed UX/UI work, hand the UI skill one compact contract: **user goal → flow and applicable states → constraints → acceptance checks**. The UI skill reuses it instead of repeating the flow work.
 
@@ -119,8 +122,9 @@ Consult:
 Done when every line passes for the chosen mode:
 
 - [ ] Every recommendation passes the wireframe test; visual items are handed off, not prescribed.
-- [ ] Audit: findings are ranked (severity per own harm, ordered within level, first fix named if issues exist); every in-scope checklist item has a status; every Pass/Fail cites evidence; every finding has severity, evidence, harm, fix, and metric.
+- [ ] Audit: findings are ranked (severity per own harm, ordered within level, first fix named if issues exist); every in-scope checklist item is assessed and the status counts add up; every Pass/Fail cites evidence, which Passes may share; every finding has severity, evidence, harm, fix, and metric.
 - [ ] Flow design: every step names its states; interruption/resume and back behavior are stated; primary metric + guardrail are present with a baseline or a *pending baseline* label.
+- [ ] Implement: every applicable "Verify by" line has a test or a named manual check; the reply names the sections used.
 - [ ] Consult: the answer cites the playbook rule and gives one runnable check.
 - [ ] No uplift or behavioral effect is stated as certain; assumptions are listed.
 - [ ] Any engagement mechanic used passes the Ethical Guardrails table.

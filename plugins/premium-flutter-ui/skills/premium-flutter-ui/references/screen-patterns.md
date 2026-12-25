@@ -45,11 +45,11 @@ Order, booking, application, upload. Rule: show the current stage and the timing
 Skeleton:
 
 - Header block: icon or thumbnail + headline (`titleLarge`), two icon-led rows (time window, address). Then one primary action (`FilledButton`, e.g. Track) and one or two secondary (`OutlinedButton`, e.g. Reschedule; overflow in a `MenuAnchor`).
-- Contact row: `CircleAvatar` (photo or initials fallback), name, role; trailing `IconButton`s for call and message, each meeting the platform target-size threshold with `Semantics(label:)` and `tooltip`.
+- Contact row: `CircleAvatar` (photo or initials fallback), name, role; trailing `IconButton`s for call and message, each meeting the platform target-size threshold and named by one specific `tooltip` ("Call courier"). A `Semantics(label:)` around the button adds a second node with no button role.
 - Items: use thumbnails with a "+N" tile when recognition helps; tap opens the full list. Use readable text rows when names, quantities, or exact comparison matter.
 - Timeline: a `Column` of step rows. Each row = leading indicator column (dot + connector line via a small `CustomPainter` or a `Container` with a `border`) + label + date/time. Token roles: done → `primary` dot, check icon, connector filled; current → `primary` dot with outer ring; upcoming → `outlineVariant` dot, dashed or faded connector, `onSurfaceVariant` text.
 - The current step animates once on first build (scale or ring fade, ease-out, ≤300 ms) and never on rebuild; skip when `MediaQuery.disableAnimationsOf(context)` is true.
-- `Semantics` on each step: "Out for delivery, step 2 of 3, current". Group the header with `MergeSemantics` so a screen reader reads it as one sentence.
+- `Semantics` on each step: "Out for delivery, step 2 of 3, current". Group only the header's text (headline, time window, address) with `MergeSemantics` so a screen reader reads it as one sentence. Keep Track, Reschedule, the menu and the contact buttons outside it: a merged node runs only one of their actions.
 
 States: no courier assigned yet (contact row shows "Assigning" placeholder, not empty space), delayed (headline changes and the window updates; do not just add a red badge), failed/cancelled (headline + recovery action), offline (last known state with a stale marker). Push notification for a state change deep-links here with a synthesized back stack.
 
@@ -85,14 +85,14 @@ States: verifying (field read-only, inline progress), wrong or expired code (err
 
 ## Status View (Empty, Error, Offline)
 
-Rule (from `mobile-ux` Empty States and Errors and Recovery): one message, one next action, and only the failed region is replaced. In a review, describe the resulting layout. A centered message fits a vacant region. Keep one compact action there and relocate a second button outside the status view unless it is essential to recovery.
+Rule (from `mobile-ux` Empty States and Errors and Recovery): one message, at most one primary action, and only the failed region is replaced. Errors always offer retry or recovery; a caught-up or informational state can omit `action`. In a review, describe the resulting layout. A centered message fits a vacant region. Keep one compact action there and relocate a second button outside the status view unless it is essential to recovery.
 
 Skeleton:
 
 - Reuse a shared widget such as `StatusView(icon:, title:, body:, action:)` where content and recovery needs match (Mobbin: komoot, timespent, Bluesky Social, Lex, Zomato, Cherrypick, Origin, Fresha, Noom, HYPE). Reuse the project's equivalent when it has one.
 - It fills the region whose data is missing — a list body, a sheet, a tab's content — and leaves the `Scaffold`'s app bar, navigation bar, and filters in place. Center a `mainAxisSize: MainAxisSize.min` `Column` in that region; center alignment is correct for status views.
 - Icon at most 48 logical px in `onSurfaceVariant` (optionally on a tinted circle), or no icon (Mobbin: timespent, Bluesky Social, Lex, Zomato, Origin; no icon: komoot, Nike Run Club, Cherrypick). A large illustration suits only a project that already owns an illustration set (Mobbin: Starbucks, Lloyds Mobile Banking).
-- Title `titleMedium`; body `bodyMedium` `onSurfaceVariant`, two lines at 1.0 text scale; action a compact `FilledButton.tonal` (or `FilledButton`) sized to its label, directly under the body (Mobbin: komoot, timespent, Bluesky Social, Lex, Cherrypick, Origin, Fresha, Noom, HYPE). Nike Run Club pins a full-width button at the bottom instead; match that only when the project already places primary buttons there.
+- Title `titleMedium`; body `bodyMedium` `onSurfaceVariant`, two lines at 1.0 text scale; the action, when present, is a compact `FilledButton.tonal` (or `FilledButton`) sized to its label, directly under the body (Mobbin: komoot, timespent, Bluesky Social, Lex, Cherrypick, Origin, Fresha, Noom, HYPE). Nike Run Club pins a full-width button at the bottom instead; match that only when the project already places primary buttons there.
 - Errors that replace content after load use `Semantics(liveRegion: true)` on the title so screen readers announce them.
 
 States: scaled text (body wraps past two lines; the view scrolls inside its region instead of clipping), retry pending (the action shows progress at the same size), RTL (centered layout needs no mirroring; directional icons still mirror).
@@ -103,7 +103,7 @@ Onboarding questions, surveys, intake. Rule (from `mobile-ux` Onboarding and For
 
 Skeleton:
 
-- App bar: back as leading, progress as the title area — a `LinearProgressIndicator` with `semanticsLabel` "Question 2 of 5", or "2 / 5" text (Mobbin: Life Reset, Nibble, UNIQLO, pliability, LinkedIn) — and Skip as a trailing `TextButton` when the question is optional (Mobbin: UNIQLO, pliability, LinkedIn). Progress counts answered questions.
+- App bar: back as leading, progress as the title area — "2 / 5" text for position, or a `LinearProgressIndicator` for answers given (Mobbin: Life Reset, Nibble, UNIQLO, pliability, LinkedIn) — and Skip as a trailing `TextButton` when the question is optional (Mobbin: UNIQLO, pliability, LinkedIn). The bar's `value` is answered ÷ total, from 0, with `semanticsLabel` "Questions answered" and `semanticsValue` "1 of 5"; skipping moves the position, not the bar. When the total is unknown, show the position alone.
 - Question in `headlineSmall`, left-aligned; the why-line under it in `bodyMedium` `onSurfaceVariant`.
 - Options are full-width rows at least 56 dp tall (Mobbin: Neo Financial, Ahead, LinkedIn, Fresha, pliability, Insight Timer). Selected: 2 px `primary` border plus a trailing radio or check; unselected: `surfaceContainer` fill or 1 px `outlineVariant`. Single choice uses a `RadioGroup` of radio rows; multi-select uses checkbox rows, so the selection state reaches screen readers.
 - Continue, when the question has one, is pinned in `Scaffold.bottomNavigationBar` inside `SafeArea`; a multi-select Continue stays disabled until the first pick (the exception named in Form Screen).
@@ -152,7 +152,7 @@ Skeleton:
 - Contents: label (`titleMedium`, `onSurface`), count (`bodySmall`, `onSurfaceVariant`), directional chevron, and a trailing cut-out image. Apply `flutter-delivery-contract.md` Image Decode Sizing to raster assets.
 - Images share one treatment (same angle, lighting, and cut-out style). One mismatched photo breaks the grid; when a consistent asset is missing, fall back to an icon on the tint, not a stock photo.
 
-States: count loading (skeleton number), empty category (count reads "0 items", tile still tappable to an empty state with a next action), scaled text (label wraps, image shrinks or hides before text clips).
+States: count loading (skeleton number), empty category (count reads "0 items", tile still tappable to the matching empty state), scaled text (label wraps, image shrinks or hides before text clips).
 
 ## Controls Over Imagery
 
@@ -161,7 +161,7 @@ Rule: app bar and overlay controls must survive bright, dark, and busy images.
 Skeleton:
 
 - `Stack` with the image at the base and a `SafeArea` row of `IconButton`s at the top. Each button sits in a pill: `Container` with `surface` at 70-80% alpha (`.withValues(alpha: 0.75)`), a 1px `outlineVariant` border, `shape: BoxShape.circle` or a `StadiumBorder`; icon color `onSurface`. In dark mode use the same roles; the pill adapts.
-- Alternative for a full-width bar: a short vertical gradient scrim (`onSurface` at ~35% → transparent) behind the controls only, never over the whole image.
+- Alternative for a full-width bar: white icons on a vertical `colorScheme.scrim` gradient (black by default), at least 45% alpha down to the icons' lower edge, then fading to transparent. 45% black gives a white icon 3.3:1 on a white photo; check text separately at 4.5:1. Keep it behind the controls only, never over the whole image.
 - Never use `foregroundColor: Colors.white` on a bare image; that is the "works only because this photo is dark" failure.
 - Verify with three images in a widget test or golden: a bright/white product shot, a dark shot, and a busy lifestyle photo.
 
@@ -203,7 +203,7 @@ Rule (from `mobile-ux` Forms): every field justified, pre-filled, inline validat
 
 Skeleton:
 
-- `Form` + `GlobalKey<FormState>` with `AutovalidateMode.onUserInteraction`; a `Scaffold` whose body is a `ListView` (not `Column`) so the keyboard never causes overflow, `resizeToAvoidBottomInset: true`, `keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag`.
+- `Form` + `GlobalKey<FormState>` with `AutovalidateMode.onUnfocus`, plus `validate()` on submit (`onUserInteraction` shows an error after the first character). Set `AutovalidateMode.onUserInteractionIfError` on each field (Flutter 3.41+) so a shown error clears while the user fixes it. Use a `Scaffold` whose body is a `ListView` (not `Column`) so the keyboard never causes overflow, `resizeToAvoidBottomInset: true`, `keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag`.
 - Field order matches the mental order of the task; related short fields share a `Row` (city + postcode), everything else full width. Field spacing 16, section spacing 24-32 with a `titleMedium` section header.
 - Each `TextFormField`: label as `labelText` (floats), helper text for format hints, `keyboardType` and `textInputAction` set (`next` for all but last, `done`/`send` on last), `autofillHints` set, `textCapitalization` for names. Error text is plain language and says what to do.
 - Submit lives in `bottomNavigationBar` inside `SafeArea` with keyboard-inset padding, so it stays visible while typing. Label states the outcome ("Save address", "Create account"), disabled only while submitting, never for "form not yet valid" (users cannot see why). One exception: a multi-select Choice Question Screen disables Continue until the first pick, because an empty selection is visible.

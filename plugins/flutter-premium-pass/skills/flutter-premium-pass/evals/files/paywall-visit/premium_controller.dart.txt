@@ -1,0 +1,52 @@
+import 'package:flutter/foundation.dart';
+
+enum Plan { individualYearly, familyYearly }
+
+abstract class Account {
+  bool get isGuest;
+  Future<bool> signIn();
+}
+
+abstract class Entitlements {
+  bool get isPremium;
+  Future<void> refresh();
+}
+
+abstract class Store {
+  Future<bool> buy(Plan plan);
+}
+
+/// One instance lives for the whole app session.
+class PremiumController extends ChangeNotifier {
+  PremiumController(this.account, this.entitlements, this.store);
+
+  final Account account;
+  final Entitlements entitlements;
+  final Store store;
+
+  Plan plan = Plan.individualYearly;
+  bool busy = false;
+  String? error;
+
+  void select(Plan value) {
+    plan = value;
+    notifyListeners();
+  }
+
+  Future<bool> buy() async {
+    if (busy) return false;
+    busy = true;
+    error = null;
+    notifyListeners();
+    try {
+      if (account.isGuest && !await account.signIn()) return false;
+      return await store.buy(plan);
+    } catch (_) {
+      error = 'The store did not answer. Check your purchases, then try again.';
+      return false;
+    } finally {
+      busy = false;
+      notifyListeners();
+    }
+  }
+}

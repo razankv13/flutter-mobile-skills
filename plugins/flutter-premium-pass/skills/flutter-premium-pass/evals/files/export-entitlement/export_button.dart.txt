@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+
+class Entitlement {
+  const Entitlement({required this.isPro, required this.exportsUsed});
+  final bool isPro;
+  final int exportsUsed;
+
+  static const freeExportLimit = 3;
+  bool get canExport => isPro || exportsUsed < freeExportLimit;
+}
+
+class ExportButton extends StatelessWidget {
+  const ExportButton({
+    super.key,
+    required this.entitlement,
+    required this.onExport,
+    required this.onUpgrade,
+  });
+
+  final Entitlement entitlement;
+  final VoidCallback onExport;
+  final VoidCallback onUpgrade;
+
+  @override
+  Widget build(BuildContext context) => FilledButton(
+    onPressed: entitlement.canExport ? onExport : onUpgrade,
+    child: Text(entitlement.canExport ? 'Export' : 'Upgrade to export'),
+  );
+}
+
+class ExportMenuItem extends StatelessWidget {
+  const ExportMenuItem({
+    super.key,
+    required this.entitlement,
+    required this.onExport,
+    required this.onUpgrade,
+  });
+
+  final Entitlement entitlement;
+  final VoidCallback onExport;
+  final VoidCallback onUpgrade;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    title: const Text('Export'),
+    onTap: entitlement.exportsUsed < Entitlement.freeExportLimit
+        ? onExport
+        : onUpgrade,
+  );
+}

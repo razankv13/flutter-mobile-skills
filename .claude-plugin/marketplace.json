@@ -16,7 +16,7 @@
     {
       "name": "flutter-premium-pass",
       "source": "./plugins/flutter-premium-pass",
-      "description": "Pre-ship pass for Flutter features: what-happened/undo/next checks, cross-screen consistency, break-it-on-purpose failure states, delight budget, and ethical progression."
+      "description": "Pre-ship pass for Flutter features: state tracing, what-happened/undo/next checks, cross-screen consistency, break-it-on-purpose failure states, and a fresh reviewer for money, access and stored data."
     }
   ]
 }

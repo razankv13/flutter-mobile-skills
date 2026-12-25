@@ -13,7 +13,7 @@ Agent skills that help Claude Code, Codex, and other coding agents build mobile 
 |-|-|-|
 | <img src="plugins/premium-flutter-ui/assets/icon.png" width="36" height="36" alt=""> [premium-flutter-ui](plugins/premium-flutter-ui/skills/premium-flutter-ui/SKILL.md) | Flutter screens and components for iOS and Android: `ThemeData` and `ThemeExtension` tokens, Material 3, motion, accessibility, text scale and RTL, dark mode, edge-to-edge, and critique of generic "AI-looking" UI. | "Review this Flutter screen for accessibility and polish." |
 | <img src="plugins/mobile-ux/assets/icon.png" width="36" height="36" alt=""> [mobile-ux](plugins/mobile-ux/skills/mobile-ux/SKILL.md) | How the app behaves: onboarding, sign-in and recovery, navigation and back, forms, permissions, notifications, paywalls, errors and offline, account deletion, AI features, and friction audits. | "Where should the paywall go in my app?" |
-| <img src="plugins/flutter-premium-pass/assets/icon.png" width="36" height="36" alt=""> [flutter-premium-pass](plugins/flutter-premium-pass/skills/flutter-premium-pass/SKILL.md) | Pre-ship pass on a working Flutter feature: what happened / undo / next on every action, consistent outcomes across entry points, failure states broken on purpose, a two-moment delight budget, and ethical progression. | "Do a premium pass on this feature before I ship." |
+| <img src="plugins/flutter-premium-pass/assets/icon.png" width="36" height="36" alt=""> [flutter-premium-pass](plugins/flutter-premium-pass/skills/flutter-premium-pass/SKILL.md) | Pre-ship pass on a working Flutter feature: what happened / undo / next on every action, consistent outcomes across entry points, failure states broken on purpose, and a fresh reviewer when the same session built a change to money, access or stored data. | "Do a premium pass on this feature before I ship." |
 
 The first two skills split the work. `premium-flutter-ui` decides how a screen looks and is built. `mobile-ux` decides what the flow does. Each one hands off to the other when a question crosses the line. `flutter-premium-pass` runs last, on a working feature before ship, and uses rules from both.
 
@@ -87,6 +87,18 @@ The verdict covers the reviewed scope only. Version 2 allows context-specific wo
 
 ## Evals
 
+### Version 2.2 comparison
+
+Version 2.1 text against version 2.2 text on Claude Opus, high effort, in fresh sessions with the skills discoverable. A separate session graded each reply.
+
+| Prompts | Runs each | 2.1 | 2.2 |
+|-|-|-|-|
+| New build and paywall cases (Mobile UX 13, Premium Flutter UI 10, Flutter Premium Pass 10 and 11) | 3 | 63/72 | 72/72 |
+| Eight existing cases that had misses | 3 | 109/138 | 111/138 |
+| Premium Flutter UI 5 and 8 | 5 | 28/35 | 33/35 |
+
+The new-case gain comes from replies naming the rules they read and saying who reviewed the change. Version 2.1 already passed the behavior checks in those cases.
+
 ### Version 2 development run
 
 One paired run per prompt on Claude Opus 5.5, high effort. Each answer used a fresh session with automatic discovery disabled. The guided session received the skill instructions and relevant references. A separate session of the same model graded shuffled pairs against hidden criteria. Counts measure adherence to the rubric, including its presentation and attribution requirements. They do not predict production outcomes.
@@ -94,7 +106,7 @@ One paired run per prompt on Claude Opus 5.5, high effort. Each answer used a fr
 | Suite | Prompts | With guidance | Without guidance |
 |-|-|-|-|
 | [Mobile UX](plugins/mobile-ux/skills/mobile-ux/evals/evals.json) | 13 | 67/70 | 43/70 |
-| [Premium Flutter UI](plugins/premium-flutter-ui/skills/premium-flutter-ui/references/skill-evaluation.md) | 9 | 32/36 | 16/36 |
+| [Premium Flutter UI](plugins/premium-flutter-ui/skills/premium-flutter-ui/evals/evals.json) | 9 | 32/36 | 16/36 |
 | [Flutter Premium Pass](plugins/flutter-premium-pass/skills/flutter-premium-pass/evals/evals.json) | 5 | 11/11 | 9/11 |
 | Combined reviews of two private Flutter features | 2 | 7/8 | 5/8 |
 | Total | 29 | 117/125 | 73/125 |

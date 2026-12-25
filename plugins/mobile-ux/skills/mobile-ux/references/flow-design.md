@@ -10,8 +10,6 @@ How to pick and baseline the metric, and a worked sample showing the required fl
 
 ## Choosing The Metric
 
-For an uncertain default, give representative users the same realistic task without explaining the control. Record completion, errors and recovery. Compare with the current flow and watch a guardrail such as accidental commits. Report observations separately from measured effects.
-
 One flow, one primary metric, chosen before any step is drawn. Pick from the layer the flow lives in:
 
 | Flow type | Primary metric | Guardrail metric |
@@ -43,7 +41,7 @@ Write the target as: `metric: baseline → target, measured over window, segment
 Condensed. Real deliverables carry one flow, applicable states per step (N/A with a reason where needed), interruption/resume, a primary metric and guardrail, and assumptions.
 
 > **Flow:** Grocery app — product detail → order placed (returning user, item in stock).
-> **Metric:** detail-view → order-placed conversion: 14% → 16% (target set by product owner), 4 weeks post-release, iOS + Android combined (no platform split available).
+> **Metric:** detail-view → order-placed conversion: 14% (product analytics, last 4 weeks) → 16% (target set by product owner), 4 weeks post-release, iOS + Android combined (no platform split available).
 > **Guardrail:** orders edited or cancelled within 10 min of placing: 3.2% from order-event logs (last 4 weeks) → must not rise.
 >
 > 1. **Product detail** (entry from search result or category). Information order: what it is → trust evidence (rating, if reviews exist) → unit price → one-tap presets from purchase data (0.5/1/2 kg, each with its price) → custom quantity → commit action stating the total ("Add to cart · $X"), reachable without losing the quantity choice.
@@ -59,4 +57,4 @@ Condensed. Real deliverables carry one flow, applicable states per step (N/A wit
 >
 > **Assumptions:** analytics access limited to overall conversion, no platform split; delivery slots assumed pre-fillable from last order; courier assignment is asynchronous.
 
-Every step names applicable states. Interruption/resume is explicit. The primary metric has a baseline and a labeled-pending target, alongside a guardrail. Steps name information order, actions, and states only; layout, positioning, and loading-indicator style belong to the UI skill.
+Every step names applicable states. Interruption/resume is explicit. The primary metric has a sourced baseline and a target with its owner, alongside a guardrail. Steps name information order, actions, and states only; layout, positioning, and loading-indicator style belong to the UI skill.

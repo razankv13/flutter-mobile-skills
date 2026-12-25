@@ -11,7 +11,9 @@ Friction checklist, anti-pattern catalog, and a worked example showing the requi
 
 ## Friction Audit Checklist
 
-Run against the requested flow. Record Pass / Fail / Not applicable / Not verified per item. Include evidence for Pass/Fail and a reason for N/A or Not verified. Static artifacts cannot establish response times, offline sync, permission handling, or interruption recovery. A written flow description is the user's claim of behavior: items it states explicitly are Pass/Fail citing its step ("per description, step 4"); items it omits are Not verified. Separate behavioral checks from accessibility checks requiring rendered or assistive-technology evidence.
+Run the items below, plus every "Verify by" line in each playbook loaded for this flow, against the requested flow. Assess each once as Pass / Fail / Not applicable / Not verified. In the report, list every Fail with its evidence and every Not verified with the missing check. Group Passes by shared evidence and Not applicables by shared reason, naming the items. Give the count per status.
+
+A written flow description shows what the design specifies: cite its step ("per description, step 4"). A defect it states is a Fail; an item it omits is Not verified. Runtime behavior (response times, offline sync, permission handling, interruption recovery, screen-reader output) stays Not verified until a running build shows it, even when the description or a screenshot suggests it works.
 
 - [ ] Steps from entry to task completion counted — can any be merged or removed?
 - [ ] Any decision asked of the user that a smart default could make?
@@ -46,7 +48,6 @@ Run against the requested flow. Record Pass / Fail / Not applicable / Not verifi
 - [ ] Flow usable with system text scaled to maximum?
 - [ ] Flow intact with reduced-motion enabled (nothing conveyed only via animation)?
 - [ ] Touch-target size: hand to the UI skill as an acceptance check (platform minimums: 44×44 pt iOS HIG, 48×48 dp Material)?
-- [ ] Every "Verify by" line in each playbook loaded for this flow (`playbooks.md`, `playbooks-lifecycle.md`) — each counts as a checklist item with its own status.
 
 ## Anti-Patterns
 

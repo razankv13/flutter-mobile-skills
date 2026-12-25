@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+
+enum _Status { ready, saving, saved, failed }
+
+class RenameScreen extends StatefulWidget {
+  const RenameScreen({super.key, required this.name, required this.rename});
+
+  final String name;
+  final Future<void> Function(String name) rename;
+
+  @override
+  State<RenameScreen> createState() => _RenameScreenState();
+}
+
+class _RenameScreenState extends State<RenameScreen> {
+  _Status _status = _Status.ready;
+
+  Future<void> _save() async {
+    if (_status == _Status.saving || _status == _Status.saved) return;
+    setState(() => _status = _Status.saving);
+    _Status result;
+    try {
+      await widget.rename(widget.name);
+      result = _Status.saved;
+    } catch (_) {
+      result = _Status.failed;
+    }
+    setState(() => _status = result);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Rename project')),
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Semantics(
+            liveRegion: true,
+            child: Text(switch (_status) {
+              _Status.ready => 'Rename this project to ${widget.name}?',
+              _Status.saving => 'Saving ${widget.name}…',
+              _Status.saved => 'Renamed to ${widget.name}.',
+              _Status.failed => 'Could not rename to ${widget.name}. Try again.',
+            }),
+          ),
+          if (_status != _Status.saved)
+            FilledButton(
+              onPressed: _status == _Status.saving ? null : _save,
+              child: const Text('Save name'),
+            ),
+        ],
+      ),
+    ),
+  );
+}

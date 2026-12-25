@@ -59,6 +59,7 @@ Reuse the approved project asset library. For new imagery, icons, or fonts, use 
 
 Flutter specifics:
 
+- Follow the Material import the app already uses, in source, tests and localization delegates. Flutter 3.50 deprecates `package:flutter/material.dart` in favor of the `material_ui` package (Flutter 3.47+). The two define separate `Theme` and widget types, so a mixed tree misses its ancestors. Treat migration as its own task; start a new 3.50+ app on `material_ui`.
 - Choose a product-appropriate `seedColor`; `ColorScheme.fromSeed` requires it and has no default seed. Override generated roles only when the product needs it, then verify contrast. `dynamicSchemeVariant` controls palette generation (for example, `DynamicSchemeVariant.fidelity` more closely follows the seed); `contrastLevel` ranges from -1.0 to 1.0, with 0.0 normal. Reach for `flex_seed_scheme` (`SeedColorScheme.fromSeeds`) only when primary, secondary, and tertiary need separate seeds. See the [constructor contract](https://api.flutter.dev/flutter/material/ColorScheme/ColorScheme.fromSeed.html).
 - Use the M3 surface roles (`surfaceContainerLowest` through `surfaceContainerHighest`); the old `background`/`onBackground`/`surfaceVariant` roles are deprecated.
 - Put anything non-Material (brand radii, custom color roles, spacing, gradients, semantic elevations) in a `ThemeExtension`. Each extension is immutable with `copyWith` and `lerp`; implementing `lerp` enables animated theme transitions. Access via `Theme.of(context).extension<T>()`.
@@ -75,7 +76,7 @@ Flutter specifics:
 - Use `Expanded`, `Flexible`, `Spacer`, `ConstrainedBox`, `AspectRatio`, slivers, and lazy builders instead of fixed positioning.
 - Use bottom navigation for broad mobile destinations.
 - Use sheets for secondary tasks and snackbars for lightweight confirmations (with undo where it fits), not for critical errors.
-- An undo snackbar floats above the bottom navigation bar and never covers it (Mobbin: Fiverr, Starbucks, Quo, Notion Mail; links in `mobbin-evidence.md`): use `SnackBarBehavior.floating`, message text per `mobile-ux` Undo & Confirmation, `Undo` as its `SnackBarAction`. Nested Scaffolds show snackbars only on the outermost one registered with the `ScaffoldMessenger`, so a shell `Scaffold` holding `bottomNavigationBar` already lifts them above the bar. A custom or floating bar drawn in a `Stack` needs a `SnackBar.margin` whose bottom clears the bar's height plus one spacing step.
+- An undo snackbar floats above the bottom navigation bar and never covers it (Mobbin: Fiverr, Starbucks, Quo, Notion Mail; links in `mobbin-evidence.md`): use `SnackBarBehavior.floating`, message text per `mobile-ux` Undo & Confirmation, `Undo` as its `SnackBarAction`. Since Flutter 3.38 a `SnackBar` with an action stays until it is used or dismissed. Keep that, with `showCloseIcon: true`, when Undo is the only way back. When the item can also be recovered elsewhere (an Archive or Trash screen), it may time out: `persist: MediaQuery.accessibleNavigationOf(context)`. Bars queue, so test two actions in a row: each Undo names and reverses its own item. Nested Scaffolds show snackbars only on the outermost one registered with the `ScaffoldMessenger`, so a shell `Scaffold` holding `bottomNavigationBar` already lifts them above the bar. A custom or floating bar drawn in a `Stack` needs a `SnackBar.margin` whose bottom clears the bar's height plus one spacing step.
 - Use platform-adaptive controls and `.adaptive()` constructors (`Switch.adaptive`, `AlertDialog.adaptive`, `showAdaptiveDialog`) for pickers, switches, dialogs, and input conventions when it matters.
 - For routing with deep links, prefer `go_router`; named routes are no longer the recommended default.
 - At 600dp and wider, cap forms, reading text, and single-column lists at about 600-720dp with `ConstrainedBox` (centered), or move to multiple columns. Never stretch a phone column across a tablet.
@@ -122,7 +123,7 @@ Packages are options, not defaults; add only for repeated value:
 
 ## Accessibility
 
-- Add `Semantics` for custom controls and icon-only actions (`MergeSemantics` to group, `ExcludeSemantics` for decorative).
+- Add `Semantics` for custom controls (`MergeSemantics` to group text, never two actions; `ExcludeSemantics` for decorative). Name an icon-only `IconButton` with `tooltip`.
 - Apply the contrast, target-size, text-scale, and input requirements in `craft-rubric.md` Accessibility Thresholds. Enlarge small icons' hit areas without changing their visual size.
 - Preserve focus order and screen-reader order. Custom controls built on `GestureDetector` also need keyboard focus and Enter/Space activation (`platform-edges.md` Keyboard, Switch, And Focus Access).
 - Do not rely on color alone.
@@ -132,7 +133,7 @@ Packages are options, not defaults; add only for repeated value:
 ## Performance
 
 - Use `const` constructors where possible; const widgets are reused, not rebuilt.
-- Use `ListView.builder`, slivers, pagination-friendly models, and fixed extents when appropriate; tune `cacheExtent`.
+- Use `ListView.builder`, slivers, pagination-friendly models, and fixed extents when appropriate. Tune caching only when a profile shows the need: `scrollCacheExtent: const ScrollCacheExtent.pixels(n)` on Flutter 3.44+, `cacheExtent` before that.
 - Apply Image Decode Sizing below to thumbnails and other bounded raster images.
 - Keep CPU work out of `build`; cache results and use `compute()` for measured CPU-bound work with sendable data. Let the image provider/codec manage image decoding. A post-frame callback postpones work but does not move it off the UI isolate.
 - Add `RepaintBoundary` only around genuinely expensive animated or painted subtrees.
@@ -158,7 +159,7 @@ For a new screen or redesign, compare representative renders before and after co
 
 ### Run the bundled example
 
-In a disposable Flutter project, copy the `example.dart` and `example_test.dart` blocks from this skill's `references/example.md` into `test/` under those file names. The example needs only `flutter` and `flutter_test`. Run `flutter analyze` and `flutter test test/example_test.dart`. Production adoption replaces the marked import and passes localized `label` and `busyLabel`.
+In a disposable Flutter project, copy the `example.dart` and `example_test.dart` blocks from this skill's `references/example.md` into `test/` under those file names. The example needs only `flutter` and `flutter_test`. Run `flutter analyze` and `flutter test test/example_test.dart`. Validated 2026-12-23 on Flutter 3.41.6, 3.47.9 and 3.50.0. On 3.50 the analyzer reports only the `material.dart` deprecation, once per file, and exits 1; `--no-fatal-infos` accepts it. Production adoption replaces the marked import and passes localized `label` and `busyLabel`.
 
 Goldens are opt-in: first run `flutter test --dart-define=RUN_GOLDENS=true --update-goldens test/example_test.dart`, inspect the six images, then run without `--update-goldens`. Newly generated goldens alone prove no visual quality. Default widget-test fonts are Ahem blocks; use the project's bundled-font loader for typography inspection. Keep Flutter and the host OS fixed when comparing them.
 
@@ -166,13 +167,13 @@ Tests must inspect `tester.getSemantics(...)`, including the effective label, ro
 
 Evidence boundaries: analyzer and widget tests prove only the checked code/layout/semantics behaviors. Rendered inspection checks appearance. VoiceOver/TalkBack checks actual announcements and traversal. Profile mode on a physical device supports smoothness claims; widget tests do not.
 
-API sources (check the installed SDK for version differences): [FilledButton](https://api.flutter.dev/flutter/material/FilledButton-class.html), [Semantics exclusion](https://api.flutter.dev/flutter/widgets/Semantics/excludeSemantics.html), [ThemeExtension](https://api.flutter.dev/flutter/material/ThemeExtension-class.html), [PopScope](https://api.flutter.dev/flutter/widgets/PopScope-class.html), [modal sheets](https://api.flutter.dev/flutter/material/showModalBottomSheet.html), [Impeller](https://docs.flutter.dev/perf/impeller). The 3.47.5 source counterparts are `packages/flutter/lib/src/material/button_style_button.dart`, `packages/flutter/lib/src/material/bottom_sheet.dart`, and `packages/flutter/lib/src/widgets/pop_scope.dart`, relative to the Flutter SDK root.
+API sources (check the installed SDK for version differences): [FilledButton](https://api.flutter.dev/flutter/material/FilledButton-class.html), [Semantics exclusion](https://api.flutter.dev/flutter/widgets/Semantics/excludeSemantics.html), [ThemeExtension](https://api.flutter.dev/flutter/material/ThemeExtension-class.html), [PopScope](https://api.flutter.dev/flutter/widgets/PopScope-class.html), [modal sheets](https://api.flutter.dev/flutter/material/showModalBottomSheet.html), [Impeller](https://docs.flutter.dev/perf/impeller). The source counterparts are `packages/flutter/lib/src/material/button_style_button.dart`, `packages/flutter/lib/src/material/bottom_sheet.dart`, and `packages/flutter/lib/src/widgets/pop_scope.dart`, relative to the Flutter SDK root.
 
 ## Package Decision Rules
 
 The package ladder lives in SKILL.md Package Rules. If a new package affects licensing, bundle size, store review, native permissions, or app startup, call that out in the final note. Confirm current versions on pub.dev before pinning; UI/motion packages move fast.
 
-Freshness rule: any version-dependent claim in these references (SDK defaults, deprecations, "package X is preferred", M3 Expressive status) reflects the state when written. SDK examples verified: 2026-09-28 against Flutter 3.47.5 stable; package status last checked: 2026-09-25; if today is more than 6 months later, re-check every named API and package before relying on it. Before asserting one to a user or pinning a decision on it, verify against the current Flutter release notes or pub.dev — the ecosystem moves faster than this file.
+Freshness rule: any version-dependent claim in these references (SDK defaults, deprecations, "package X is preferred", M3 Expressive status) reflects the state when written. SDK APIs last reviewed: 2026-09-28 against Flutter 3.47.5 stable (the bundled example has its own record above); package status last checked: 2026-09-25; if today is more than 6 months later, re-check every named API and package before relying on it. Before asserting one to a user or pinning a decision on it, verify against the current Flutter release notes or pub.dev — the ecosystem moves faster than this file.
 
 ## Package Shortlist
 
